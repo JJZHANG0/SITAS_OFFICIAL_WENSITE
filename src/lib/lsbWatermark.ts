@@ -67,6 +67,12 @@ async function blockHashes(c: Uint8Array, w: number, h: number, B: number): Prom
   return Promise.all(out)
 }
 
+/** SITAS v0 block fingerprints without reading or creating an embedded mark. */
+export function fingerprintRaster(raster: Raster, block: number) {
+  if (!Number.isSafeInteger(block) || block < 1) throw new RangeError('Expected a positive integer block size')
+  return blockHashes(clearedRgb(raster), raster.width, raster.height, block)
+}
+
 function readFrame(r: Raster, bitOffset: number) {
   const nBits = r.width * r.height * 3
   const bit = (k: number) => {

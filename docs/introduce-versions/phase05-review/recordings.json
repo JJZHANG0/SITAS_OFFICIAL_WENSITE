@@ -1,0 +1,18 @@
+{
+  "light": {
+    "actualCapturedFrames": 2268,
+    "duration": "00:00:39.63",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "dark": {
+    "actualCapturedFrames": 2270,
+    "duration": "00:00:39.60",
+    "viewport": [
+      1440,
+      900
+    ]
+  }
+}

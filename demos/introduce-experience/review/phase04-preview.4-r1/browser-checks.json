@@ -1,0 +1,340 @@
+{
+  "version": "158.0.8127.37",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "checks": [
+    {
+      "name": "First visit and real WebGL",
+      "extra": {
+        "version": "158.0.8127.37",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+      }
+    },
+    {
+      "name": "Native wheel forward, fast jump, reverse and stopping",
+      "extra": {
+        "stopped": 0.186728
+      }
+    },
+    {
+      "name": "Real theme menu during fragmentation, same canvas and scroll"
+    },
+    {
+      "name": "Black reveal position and theme survive refresh"
+    },
+    {
+      "name": "Pro language toggle, real detail route and history restoration"
+    },
+    {
+      "name": "Sticky release, inspector and all quality controls"
+    },
+    {
+      "name": "Deterministic reverse and renderer resources stable",
+      "extra": {
+        "geometries": 43,
+        "textures": 6,
+        "boundaries": {
+          "0.10": {
+            "beforeToAtPct": 0,
+            "atToAfterPct": 0
+          },
+          "0.30": {
+            "beforeToAtPct": 0,
+            "atToAfterPct": 0
+          },
+          "0.50": {
+            "beforeToAtPct": 1.204,
+            "atToAfterPct": 1.7
+          },
+          "0.63": {
+            "beforeToAtPct": 0.538,
+            "atToAfterPct": 0.044
+          },
+          "0.83": {
+            "beforeToAtPct": 0,
+            "atToAfterPct": 0.257
+          }
+        },
+        "deterministic": {
+          "0.05": 0,
+          "0.242": 0,
+          "0.42": 0,
+          "0.565": 0,
+          "0.74": 0,
+          "0.812": 0,
+          "0.978": 0
+        }
+      }
+    },
+    {
+      "name": "Basic links on both finishes and keyboard navigation"
+    },
+    {
+      "name": "Desktop performance",
+      "extra": {
+        "samples": 117,
+        "medianFPS": 60,
+        "minFPS": 60,
+        "medianCPUms": 0.6,
+        "maxDrawCalls": 41,
+        "maxTriangles": 64944,
+        "dpr": 1,
+        "perStage": [
+          {
+            "stage": 1,
+            "samples": 11,
+            "medianFPS": 60,
+            "maxTriangles": 3586
+          },
+          {
+            "stage": 2,
+            "samples": 24,
+            "medianFPS": 60,
+            "maxTriangles": 30038
+          },
+          {
+            "stage": 3,
+            "samples": 23,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 4,
+            "samples": 15,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 5,
+            "samples": 24,
+            "medianFPS": 60,
+            "maxTriangles": 64944
+          },
+          {
+            "stage": 6,
+            "samples": 20,
+            "medianFPS": 60,
+            "maxTriangles": 21646
+          }
+        ]
+      }
+    },
+    {
+      "name": "Touch scroll and mobile performance",
+      "extra": {
+        "touch": 0.119858,
+        "samples": 117,
+        "medianFPS": 60,
+        "minFPS": 60,
+        "medianCPUms": 0.5,
+        "maxDrawCalls": 41,
+        "maxTriangles": 49456,
+        "dpr": 1.15,
+        "perStage": [
+          {
+            "stage": 1,
+            "samples": 11,
+            "medianFPS": 60,
+            "maxTriangles": 2116
+          },
+          {
+            "stage": 2,
+            "samples": 24,
+            "medianFPS": 60,
+            "maxTriangles": 28568
+          },
+          {
+            "stage": 3,
+            "samples": 23,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 4,
+            "samples": 15,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 5,
+            "samples": 24,
+            "medianFPS": 60,
+            "maxTriangles": 49456
+          },
+          {
+            "stage": 6,
+            "samples": 20,
+            "medianFPS": 60,
+            "maxTriangles": 21646
+          }
+        ]
+      }
+    },
+    {
+      "name": "Both mobile CTA touch paths and portrait and landscape composition"
+    },
+    {
+      "name": "Reduced motion, unavailable WebGL, and severe frame-scheduling fallback"
+    },
+    {
+      "name": "Slow GLB preserves branded loading state before restoring the requested stage"
+    },
+    {
+      "name": "Existing intro, nav dropdown, Basic detail and actual image verification"
+    },
+    {
+      "name": "Features, case studies, About, Partnership and Home route smoke checks"
+    },
+    {
+      "name": "Final touch targets clear the inspector in both mobile orientations",
+      "extra": [
+        {
+          "viewport": [
+            390,
+            844
+          ],
+          "kind": "portrait",
+          "layout": {
+            "height": 4515,
+            "viewportHeight": 844,
+            "deviceMemory": 16,
+            "dpr": 1.1487179487179486
+          },
+          "ctaGap": 25
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "kind": "landscape",
+          "layout": {
+            "height": 2087,
+            "viewportHeight": 390,
+            "deviceMemory": 16,
+            "dpr": 1.1492890995260663
+          },
+          "ctaGap": 7
+        }
+      ]
+    }
+  ],
+  "boundaries": {
+    "0.10": {
+      "beforeToAtPct": 0,
+      "atToAfterPct": 0
+    },
+    "0.30": {
+      "beforeToAtPct": 0,
+      "atToAfterPct": 0
+    },
+    "0.50": {
+      "beforeToAtPct": 1.204,
+      "atToAfterPct": 1.7
+    },
+    "0.63": {
+      "beforeToAtPct": 0.538,
+      "atToAfterPct": 0.044
+    },
+    "0.83": {
+      "beforeToAtPct": 0,
+      "atToAfterPct": 0.257
+    }
+  },
+  "performance": {
+    "desktop": {
+      "samples": 117,
+      "medianFPS": 60,
+      "minFPS": 60,
+      "medianCPUms": 0.6,
+      "maxDrawCalls": 41,
+      "maxTriangles": 64944,
+      "dpr": 1,
+      "perStage": [
+        {
+          "stage": 1,
+          "samples": 11,
+          "medianFPS": 60,
+          "maxTriangles": 3586
+        },
+        {
+          "stage": 2,
+          "samples": 24,
+          "medianFPS": 60,
+          "maxTriangles": 30038
+        },
+        {
+          "stage": 3,
+          "samples": 23,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 4,
+          "samples": 15,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 5,
+          "samples": 24,
+          "medianFPS": 60,
+          "maxTriangles": 64944
+        },
+        {
+          "stage": 6,
+          "samples": 20,
+          "medianFPS": 60,
+          "maxTriangles": 21646
+        }
+      ]
+    },
+    "mobile": {
+      "touch": 0.119858,
+      "samples": 117,
+      "medianFPS": 60,
+      "minFPS": 60,
+      "medianCPUms": 0.5,
+      "maxDrawCalls": 41,
+      "maxTriangles": 49456,
+      "dpr": 1.15,
+      "perStage": [
+        {
+          "stage": 1,
+          "samples": 11,
+          "medianFPS": 60,
+          "maxTriangles": 2116
+        },
+        {
+          "stage": 2,
+          "samples": 24,
+          "medianFPS": 60,
+          "maxTriangles": 28568
+        },
+        {
+          "stage": 3,
+          "samples": 23,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 4,
+          "samples": 15,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 5,
+          "samples": 24,
+          "medianFPS": 60,
+          "maxTriangles": 49456
+        },
+        {
+          "stage": 6,
+          "samples": 20,
+          "medianFPS": 60,
+          "maxTriangles": 21646
+        }
+      ]
+    }
+  }
+}

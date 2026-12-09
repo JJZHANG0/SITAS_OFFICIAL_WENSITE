@@ -2,6 +2,13 @@
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#0B0D0C" />
+    <script>
+      try {
+        const theme = localStorage.getItem('sitas-theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch { /* Use the default theme when storage is unavailable. */ }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/og.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

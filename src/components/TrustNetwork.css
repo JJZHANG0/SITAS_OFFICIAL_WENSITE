@@ -1,10 +1,10 @@
-/* Partnership trust diagram — scoped to this module. White field, navy/graphite linework. */
+/* Partnership trust diagram — scoped to this module. Sage linework on the shared technical surface. */
 
 .trust-net {
-  --tn-navy: #14233a;
-  --tn-graphite: #5c6168;
-  --tn-flow: #6e8aa3;
-  --tn-particle: #5e7c96;
+  --tn-ink: var(--text-primary);
+  --tn-muted: var(--text-secondary);
+  --tn-flow: var(--accent-ink);
+  --tn-particle: var(--accent-ink);
   container-type: inline-size;
   container-name: trustnet;
   position: relative;
@@ -13,10 +13,9 @@
   max-width: 100%;
   min-width: 0;
   box-sizing: border-box;
-  color-scheme: light;
-  background: #ffffff;
-  color: var(--tn-navy);
-  border: 1px solid rgba(20, 35, 58, 0.16);
+  background: var(--panel-bg);
+  color: var(--tn-ink);
+  border: 1px solid var(--border-primary);
   padding: 24px 20px 22px;
 }
 
@@ -47,7 +46,7 @@
   line-height: 1.5 !important;
   letter-spacing: 0.22em !important;
   text-transform: uppercase;
-  color: var(--tn-navy);
+  color: var(--tn-ink);
 }
 
 .partnership .trust-net .trust-net__dek {
@@ -58,7 +57,7 @@
   font-size: 13px;
   line-height: 1.55;
   letter-spacing: 0.012em;
-  color: var(--tn-graphite);
+  color: var(--tn-muted);
 }
 
 .trust-net button {
@@ -78,7 +77,7 @@
 }
 
 .trust-net button:focus-visible {
-  outline: 1px solid var(--tn-navy);
+  outline: 1px solid var(--tn-ink);
   outline-offset: 3px;
 }
 
@@ -86,9 +85,9 @@
   width: 9px;
   height: 9px;
   box-sizing: border-box;
-  border: 1px solid var(--tn-navy);
+  border: 1px solid var(--tn-ink);
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--panel-bg);
   position: relative;
   flex: none;
 }
@@ -101,7 +100,7 @@
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: var(--tn-navy);
+  background: var(--tn-ink);
   transform: translate(-50%, -50%);
 }
 
@@ -116,7 +115,7 @@
   font-weight: 400;
   letter-spacing: 0.18em;
   line-height: 1;
-  color: var(--tn-graphite);
+  color: var(--tn-muted);
 }
 
 .trust-net__name {
@@ -127,7 +126,7 @@
   letter-spacing: 0.11em;
   line-height: 1.35;
   text-transform: uppercase;
-  color: var(--tn-navy);
+  color: var(--tn-ink);
 }
 
 .trust-net__meta {
@@ -138,7 +137,7 @@
   font-weight: 400;
   letter-spacing: 0.01em;
   line-height: 1.4;
-  color: var(--tn-graphite);
+  color: var(--tn-muted);
 }
 
 .trust-net__brand {
@@ -148,7 +147,7 @@
   font-weight: 400;
   letter-spacing: 0.36em;
   line-height: 1;
-  color: var(--tn-navy);
+  color: var(--tn-ink);
 }
 
 .trust-net__center-title,
@@ -160,11 +159,11 @@
   letter-spacing: 0.11em;
   line-height: 1.45;
   text-transform: uppercase;
-  color: var(--tn-navy);
+  color: var(--tn-ink);
 }
 
 .trust-net__center-tag {
-  color: var(--tn-graphite);
+  color: var(--tn-muted);
 }
 
 .trust-net__tip {
@@ -172,9 +171,9 @@
   z-index: 5;
   pointer-events: none;
   opacity: 0;
-  background: #ffffff;
-  color: var(--tn-navy);
-  border: 1px solid rgba(20, 35, 58, 0.4);
+  background: var(--panel-bg);
+  color: var(--tn-ink);
+  border: 1px solid var(--border-active);
   padding: 5px 8px;
   font-family: var(--font-mono);
   font-size: 9px;
@@ -212,16 +211,16 @@
 }
 
 .trust-net__ring {
-  stroke: var(--tn-navy);
+  stroke: var(--tn-ink);
 }
 
 .trust-net__ring--mid,
 .trust-net__tick {
-  stroke: var(--tn-graphite);
+  stroke: var(--tn-muted);
 }
 
 .trust-net__spoke {
-  stroke: #314056;
+  stroke: var(--accent-secondary);
 }
 
 .trust-net__flow {
@@ -372,7 +371,7 @@
   top: 18px;
   bottom: 18px;
   width: 1px;
-  background: #314056;
+  background: var(--accent-secondary);
   pointer-events: none;
 }
 
@@ -581,3 +580,5 @@
     display: none;
   }
 }
+
+.trust-net__arrow { stroke: var(--tn-flow); }

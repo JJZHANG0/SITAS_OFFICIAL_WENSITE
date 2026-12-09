@@ -1,0 +1,56 @@
+{
+  "browser": "Chrome 158.0.8127.37",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "quality": "Balanced, DPR 1, 100% elements",
+  "recording": "simultaneous DevTools page screencast",
+  "metrics": {
+    "a": {
+      "captureFrames": 723,
+      "playbackSeconds": "12.76",
+      "samples": 24,
+      "medianFPS": 60,
+      "minimumFPS": 60,
+      "medianCPUms": 0.6,
+      "maxDraws": 41,
+      "maxTriangles": 30038
+    },
+    "b": {
+      "captureFrames": 723,
+      "playbackSeconds": "12.77",
+      "samples": 24,
+      "medianFPS": 60,
+      "minimumFPS": 60,
+      "medianCPUms": 0.2,
+      "maxDraws": 20,
+      "maxTriangles": 64944
+    },
+    "c": {
+      "captureFrames": 783,
+      "playbackSeconds": "13.75",
+      "samples": 26,
+      "medianFPS": 60,
+      "minimumFPS": 60,
+      "medianCPUms": 0.2,
+      "maxDraws": 34,
+      "maxTriangles": 21646
+    }
+  },
+  "verified": [
+    "scroll and reverse",
+    "slider",
+    "pause",
+    "reset",
+    "theme",
+    "quality",
+    "density",
+    "pixel match B end / C start",
+    "B rewind to original",
+    "mobile 390×844",
+    "Pro route",
+    "original Introduce and Skip intro"
+  ]
+}

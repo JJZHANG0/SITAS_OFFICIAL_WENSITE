@@ -1,0 +1,106 @@
+SITAS Phase 04 · 当前预览 Phase04-preview.4-r1
+
+本轮基于 Phase04-preview.4 开发，六阶段预览及审核记录见
+review/phase04-preview.4-r1/交付与验证.md。
+
+以下为 Phase04-preview.4 及早期版本的归档记录。
+
+Phase04-preview.4 · Basic 黑白产品展示加入中英文详情入口，跳转到 /product/basic。
+Phase04-preview.3 · 每次打开、刷新及返回预览时显示显微图开屏，关闭后继续当前预览进度。
+Phase04-preview.2 · 预览导航和开场改用带紫色方点的 SITAS 字标。深色用白字，浅色用深字。
+回退验证 · 重新构建的预览与当时保存的 Phase04-preview.4 构建逐文件一致。
+回退前的源码与说明存于 版本备份/Phase04-preview.7-before-rollback.zip。
+下文的关键帧和录屏对应 Phase04-preview.1。
+
+启动
+  在桌面的 SITAS Web 目录运行 npm run dev -- --host 127.0.0.1 --port 5182。
+  打开 http://127.0.0.1:5182/demos/introduce-experience/。
+  加 ?debug=1 直接展开时间轴检查器，或点开页面左下角 Timeline inspector。
+  打开、刷新或返回预览时播放显微图开屏，关闭后进入六阶段展示并恢复已保存的进度。
+  ?progress=.80 可指定新会话的审核进度。
+  ?static=1 在开屏后进入静态产品图览。正式 /introduce 继续使用原有开屏和正文。
+
+六段时间轴
+  0.00–0.10  Digital Origin
+  0.10–0.30  Digital Materialization
+  0.30–0.50  Precision Assembly
+  0.50–0.63  White Basic Reveal
+  0.63–0.83  Fragment Transformation
+  0.83–1.00  SITAS Pro Reveal
+  桌面滚动容器 820svh，移动端 535svh。末尾解除固定，进入原有 Introduce 正文。
+  0.30–0.34 保留爆炸姿态，0.34–0.47 映射组装片段，0.47–0.50 保留组装结果。
+  正向、倒放和手动进度都使用同一套 Camera、Lighting 及模型变换。
+  阶段内的物件和文案由当前进度计算。主题独立于产品配色。
+  查看关键帧时，可点 0.10、0.30、0.50、0.63、0.83，再用 ±.001 微调。
+
+源资产
+  ../animation-lab/assets/basic-assembly.glb
+    白色和黑色共用几何，材质变体由 KHR_materials_variants 定义。
+    Assemble_Optimized 片段 5.8 秒，6 条同步平移轨道，含 19 个网格。
+  ../animation-lab/assets/surface-targets.json
+    1,792 对轮廓和表面点，分为 Housing、PowerSwitch、OLED、Camera、
+    SideButton、Cover、RetainingBracket 七组。目标位置使用装配片段的第一帧。
+  ../animation-lab/assets/fragments.json 和 fragments.bin.gz
+    211 片取自 Basic 外表面的碎片，完整数据包含 59,076 个三角面。
+    保留外表面，降低碎片密度时少提交内侧和背面三角形。
+  assets/pro-variants.glb
+    同一几何文件中的两种 Pro 配色，14 个网格。使用原来的 SIGNED 屏幕、快门和光学组件。
+  assets/basic-studio.glb 和 assets/pro-studio.glb
+    Phase04-preview.6 的归档 GLB。从原资产生成，内含 Blender 烘焙的法线与粗糙度贴图、材质变体及 Basic 装配动画。
+    原位置、索引、节点及动画数据经逐项核对。生成及导入验证脚本为 source-blender/studio-finishes.py。
+  assets/basic-white.jpg、basic-black.jpg、pro-ivory.jpg、pro-graphite.jpg
+    当前预览使用的 Blender 静态图览渲染图。
+  assets/basic-concepts.jpg 和 assets/pro-concepts.jpg
+    来自产品素材目录的 SITAS-原产品图-黑白对照.jpg 和 pro 双色.jpg。
+    Phase04-preview.5 的定格图素材与本次 Blender 材质参考。
+  assets/packshots/*.webp
+    Phase04-preview.7 的四张归档透明产品静帧，由 Blender Cycles 渲染并压成 WebP。
+    review/SITAS-Basic-Pair.png 是带影棚背景的黑白对照。source-blender/SITAS-Basic-Photography.blend 是可编辑场景。
+    source-blender/studio-packshots.py 从现有 GLB 生成这些静帧。圆角、侧键厚度和玻璃饰圈用于棚拍派生场景。
+  source-blender/sitas_basic_master.blend、sitas_pro_master.blend、assembly-coordinates.json
+    原资产母版和装配坐标的本地副本，供后续打开及核对。网页运行时加载的是 GLB 和动画数据。
+  预览 Logo 使用 ../../src/assets/introduce/sitas-wordmark.png 和
+  assets/sitas-wordmark-charcoal.png，分别对应深色与浅色模式。
+  字体沿用网站的 Space Grotesk 和 JetBrains Mono 定义。
+
+改动文件
+  本目录 index.html、vite.config.ts、tsconfig.json、src/main.tsx 提供独立预览入口。
+  src/timeline.ts 集中配置阶段边界、机位和文案时间。
+  src/sequence.ts 连接数字场、装配、Basic 两色、碎片及 Pro 双机。
+  src/useExperience.ts 处理原生滚动、回访恢复、调试控制、性能降级和画布生命周期。
+  src/Preview.tsx、src/style.css 使用项目原导航、主题及语言，提供静态产品图览和审阅控件。
+  verify-assets.py 在 Blender 中导入并核对预览资产。
+  ../animation-lab/src/stage.ts、materialization.ts、fragments.ts、pro.ts 增加共享场景支持。
+  ../../src/pages/IntroducePage.tsx 增加复用正文的选项。正式路由继续使用默认开屏。
+  ../../package.json 增加 experience:check 和 experience:build 命令。
+
+审阅材料
+  review/keyframes 保存两套主题的 1440×900 全阶段截帧，也保存触屏尺寸和静态图览样本。
+  review/boundaries 保存五个交接点各自的前一帧、边界帧和后一帧。
+  review/recordings 保存浅色正向与深色倒放的两段完整浏览器滚动。
+  review/blender-verification.json 保存 Blender 导入、片段时长及几何核对结果。
+  review/browser-checks.json 保存浏览器交互回归、边界像素变动比例和性能采样。
+  性能指标取自 Chrome 页面活动帧。CPU 时间包含场景更新和 WebGL 提交，不是 GPU 执行时间。
+  手机性能在同一 Mac 的 Chrome 移动视口模拟测量，实际手机仍待验证。
+
+待确认
+  主 PCB、安全芯片和独立传感器的母版仅有命名占位。当前组装场景展示七组有网格的零件。
+  Pro 两款继续沿用已有产品设计母版，机械细节最终以你的 CAD 和实机资料为准。
+  需审核展开放置、白黑重构节奏，以及 Pro 双机的前后间距。正式页面切换待确认后执行。
+
+实际验证结果
+  Blender 5.2.3 LTS 成功导入 Basic 和 Pro GLB，核对六条装配轨道的时长和首尾姿态。
+  另行打开 Basic 母版，确认存在六条 Assemble_Optimized Action，
+  主 PCB、安全芯片、图像传感器在母版中的占位对象均为 EMPTY。
+  检查桌面装配区间 0.300–0.500 的 201 个取样点，顶部开关最靠近导航时的屏幕顶坐标为 132px，
+  采用 1440×900 取景。录屏用同一最终机位设置重新导出。
+
+  Chrome 158.0.8127.37 · Mac Apple M5 Pro · ANGLE Metal
+    桌面 1440×900，DPR 1.0，117 个采样窗口，中位及最小帧率 60 FPS。
+    模拟移动 390×844，渲染 DPR 0.75，116 个采样窗口，中位及最小帧率 60 FPS。
+    峰值绘制调用同时为 41，三角面峰值从桌面 64,944 降至移动 49,456。
+    两次来回遍历及预热后，渲染器仍报告 43 个几何对象和 6 张纹理。
+  实测原生滚轮、倒滚、快速跳转、触摸滑动、暂停、主题切换、语言切换、刷新恢复、浏览器返回和正文衔接。
+  验证 /product/pro、/product/basic、旧 /introduce 开屏，以及 /verify 中现有示例的哈希匹配。
+  验证了禁用 WebGL、减少动态效果及模拟持续低帧率时的静态图览。
+  独立预览与正式站构建均通过。浏览器打开编译版时，调试入口隐藏，Pro 与 Verify 页面仍能正常跳转和返回。

@@ -3,6 +3,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -53,8 +54,11 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   const [loaderVisible, setLoaderVisible] = useState(false)
   const loaderTimer = useRef<number | null>(null)
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme
+  useLayoutEffect(() => {
+    const root = document.documentElement
+    root.dataset.theme = theme
+    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    if (themeColor) themeColor.content = getComputedStyle(root).getPropertyValue('--bg-primary').trim()
     try {
       localStorage.setItem('sitas-theme', theme)
     } catch {

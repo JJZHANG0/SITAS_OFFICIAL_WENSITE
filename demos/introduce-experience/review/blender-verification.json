@@ -1,0 +1,30 @@
+{
+  "blender": "5.2.3 LTS",
+  "assembleClip": "Assemble_Optimized",
+  "seconds": 5.8,
+  "translationTracks": 6,
+  "basicMeshCount": 19,
+  "sampleGroups": [
+    "Housing",
+    "PowerSwitch",
+    "OLED",
+    "Camera",
+    "SideButton",
+    "Cover",
+    "RetainingBracket"
+  ],
+  "samplePairs": 1792,
+  "fragmentCount": 211,
+  "fragmentTriangles": 59076,
+  "proVariantNames": [
+    "A_IvoryBody_GraphiteCrown",
+    "B_GraphiteBody_IvoryCrown"
+  ],
+  "proMeshCount": 14,
+  "checks": [
+    "sample pose matches Assemble first frame",
+    "Assemble endpoint matches assembled GLB",
+    "fragment coordinates reconstruct their source pivots",
+    "both Pro variants map to the same mesh file"
+  ]
+}

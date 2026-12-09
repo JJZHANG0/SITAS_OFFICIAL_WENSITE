@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useState, type DragEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Reveal } from '../components/Reveal'
-import { PageCta } from '../components/PageCta'
+import { TamperOverlay } from '../components/TamperOverlay'
 import { useSite } from '../context/SiteContext'
+import { labCopy } from '../i18n/lab'
 import { runVerification, type ParsedManifest } from '../lib/verifyImage'
 import { decodeLsb, fileToRaster, isLossy, type LsbResult } from '../lib/lsbWatermark'
-
-const SAMPLE_IMG = '/samples/sitas-sample-micrograph.png'
-const SAMPLE_MANIFEST = '/samples/sitas-sample-micrograph.sitas.json'
-const SAMPLE_LSB = '/samples/sitas-lsb-sample.png'
-const SAMPLE_LSB_TAMPERED = '/samples/sitas-lsb-sample-tampered.png'
+import { loadSampleImage, loadSampleManifest } from '../lib/verificationSamples'
 
 type Kind = 'attested' | 'tampered' | 'not-attested' | 'unreadable'
 type Method = 'lsb' | 'manifest' | 'none'
@@ -25,29 +21,14 @@ type Outcome = {
   height: number | null
 }
 
-function TamperOverlay({ grid, bad }: { grid: [number, number]; bad: number[] }) {
-  const [gh, gw] = grid
-  return (
-    <svg className="vmap__overlay" viewBox={`0 0 ${gw} ${gh}`} preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <pattern id="vhatch" width="0.35" height="0.35" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="0.35" stroke="#fff" strokeWidth="0.12" />
-        </pattern>
-      </defs>
-      {bad.map((i) => (
-        <rect key={i} x={i % gw} y={Math.floor(i / gw)} width="1" height="1" fill="url(#vhatch)" stroke="#fff" strokeWidth="0.08" />
-      ))}
-    </svg>
-  )
-}
-
-
 function fmtSize(n: number) {
   return n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(2)} MB` : `${(n / 1024).toFixed(1)} KB`
 }
 
 async function toBase64(url: string) {
-  const buf = await (await fetch(url)).arrayBuffer()
+  const response = await fetch(url)
+  if (!response.ok) throw new Error('Could not load report font')
+  const buf = await response.arrayBuffer()
   let bin = ''
   const bytes = new Uint8Array(buf)
   for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
@@ -73,7 +54,7 @@ function DocIcon() {
 }
 
 function DropCard({
-  id, label, title, hint, accept, icon, dropLabel, sub, file, thumb, onFile, onClear, clearLabel, replaceLabel,
+  id, label, title, hint, accept, icon, dropLabel, sub, file, thumb, onFile, onClear, clearLabel, replaceLabel, disabled,
 }: {
   id: string
   label: string
@@ -89,11 +70,13 @@ function DropCard({
   onClear: () => void
   clearLabel: string
   replaceLabel: string
+  disabled: boolean
 }) {
   const [drag, setDrag] = useState(false)
   const onDrop = (e: DragEvent) => {
     e.preventDefault()
     setDrag(false)
+    if (disabled) return
     const f = e.dataTransfer.files?.[0]
     if (f) onFile(f)
   }
@@ -109,6 +92,8 @@ function DropCard({
         className="vcard__input"
         type="file"
         accept={accept}
+        aria-label={title}
+        disabled={disabled}
         onChange={(e) => {
           const f = e.target.files?.[0]
           if (f) onFile(f)
@@ -124,7 +109,7 @@ function DropCard({
           </span>
           <span className="vcard__fileactions">
             <label htmlFor={id} className="vcard__link">{replaceLabel}</label>
-            <button type="button" className="vcard__link" onClick={onClear}>{clearLabel}</button>
+            <button type="button" className="vcard__link" onClick={onClear} disabled={disabled}>{clearLabel}</button>
           </span>
         </div>
       ) : (
@@ -133,7 +118,7 @@ function DropCard({
           className={`vcard__drop${drag ? ' is-drag' : ''}`}
           onDragOver={(e) => {
             e.preventDefault()
-            setDrag(true)
+            if (!disabled) setDrag(true)
           }}
           onDragLeave={() => setDrag(false)}
           onDrop={onDrop}
@@ -147,8 +132,9 @@ function DropCard({
   )
 }
 
-export function VerifyPage() {
-  const { t } = useSite()
+export function VerificationWorkspace() {
+  const { t, lang } = useSite()
+  const lab = labCopy[lang]
   const [image, setImage] = useState<File | null>(null)
   const [thumb, setThumb] = useState<string | null>(null)
   const [dims, setDims] = useState<{ w: number; h: number } | null>(null)
@@ -157,11 +143,13 @@ export function VerifyPage() {
   const [sampleBusy, setSampleBusy] = useState(false)
   const [pdfBusy, setPdfBusy] = useState(false)
   const [outcome, setOutcome] = useState<Outcome | null>(null)
+  const [error, setError] = useState<keyof Pick<typeof lab, 'sampleLoadError' | 'checkError' | 'reportError'> | null>(null)
 
   useEffect(() => () => { if (thumb) URL.revokeObjectURL(thumb) }, [thumb])
 
   const setImageFile = useCallback((file: File) => {
     setImage(file)
+    setError(null)
     setOutcome(null)
     setDims(null)
     const url = file.type.startsWith('image/') ? URL.createObjectURL(file) : null
@@ -174,26 +162,24 @@ export function VerifyPage() {
   }, [])
 
   const setManifestFile = useCallback(async (file: File) => {
-    setManifest({ name: file.name, size: file.size, text: await file.text() })
-    setOutcome(null)
+    setError(null)
+    try {
+      setManifest({ name: file.name, size: file.size, text: await file.text() })
+      setOutcome(null)
+    } catch {
+      setError('checkError')
+    }
   }, [])
 
   const loadSample = async (which: 'lsb' | 'tampered' | 'manifest') => {
     setSampleBusy(true)
+    setError(null)
     try {
-      if (which === 'manifest') {
-        const [ib, mt] = await Promise.all([
-          fetch(SAMPLE_IMG).then((r) => r.blob()),
-          fetch(SAMPLE_MANIFEST).then((r) => r.text()),
-        ])
-        setImageFile(new File([ib], 'sitas-sample-micrograph.png', { type: 'image/png' }))
-        setManifest({ name: 'sitas-sample-micrograph.sitas.json', size: mt.length, text: mt })
-      } else {
-        const url = which === 'lsb' ? SAMPLE_LSB : SAMPLE_LSB_TAMPERED
-        const ib = await fetch(url).then((r) => r.blob())
-        setImageFile(new File([ib], url.split('/').pop()!, { type: 'image/png' }))
-        setManifest(null)
-      }
+      const [file, text] = await Promise.all([loadSampleImage(which), which === 'manifest' ? loadSampleManifest() : null])
+      setImageFile(file)
+      setManifest(text === null ? null : { name: 'sitas-sample-micrograph.sitas.json', size: text.length, text })
+    } catch {
+      setError('sampleLoadError')
     } finally {
       setSampleBusy(false)
     }
@@ -202,6 +188,7 @@ export function VerifyPage() {
   const onRun = async () => {
     if (!image) return
     setBusy(true)
+    setError(null)
     try {
       const base = await runVerification(image, manifest?.text ?? null)
       if (base.kind === 'need-image') return
@@ -233,6 +220,8 @@ export function VerifyPage() {
       }
       // 3) nothing
       setOutcome({ ...common, kind: lossy || !raster ? 'unreadable' : 'not-attested', method: 'none', manifest: null, lsb: null, width: w, height: h })
+    } catch {
+      setError('checkError')
     } finally {
       setBusy(false)
     }
@@ -241,6 +230,7 @@ export function VerifyPage() {
   const downloadPdf = async () => {
     if (!outcome) return
     setPdfBusy(true)
+    setError(null)
     try {
       const [{ buildCertificatePdf, certificateNumber }, serifRegular, serifSemiBold] = await Promise.all([
         import('../lib/certificate'),
@@ -272,6 +262,8 @@ export function VerifyPage() {
         { serifRegular, serifSemiBold },
       )
       doc.save(`${certificateNumber(outcome.imageHash, now, report)}.pdf`)
+    } catch {
+      setError('reportError')
     } finally {
       setPdfBusy(false)
     }
@@ -281,36 +273,33 @@ export function VerifyPage() {
   const L = outcome?.lsb ?? null
   const title = outcome
     ? outcome.kind === 'attested'
-      ? t.verifyStatusAttested
+      ? L ? t.verifyStatusAttested : lab.hashOnly
       : outcome.kind === 'tampered'
-        ? t.verifyStatusTampered
+        ? L ? (L.signatureValid ? t.verifyStatusTampered : t.verifySigInvalid) : t.verifyStatusMismatch
         : outcome.kind === 'unreadable'
           ? t.verifyStatusUnreadable
           : t.verifyNoMark
     : ''
   const msg = outcome
     ? outcome.kind === 'attested'
-      ? L ? t.verifyMsgLsbAttested : t.verifyMsgAttested
+      ? L ? t.verifyMsgLsbAttested : lab.hashOnlyNote
       : outcome.kind === 'tampered'
-        ? L ? t.verifyMsgLsbTampered : t.verifyMsgTampered
+        ? L ? (L.signatureValid ? t.verifyMsgLsbTampered : lab.invalidMark) : t.verifyMsgTampered
         : outcome.kind === 'unreadable'
           ? t.verifyMsgUnreadable
-          : t.verifyMsgNotAttested
+          : lab.unsignedNote
     : ''
 
   return (
-    <section className="slide page-deep verify visible" id="verify">
-      <div className="page-no">VERIFY / 查验</div>
-
-      <div className="page-hero-row">
-        <Reveal className="page-hero">
-          <p className="eyebrow">{t.verifyKicker}</p>
-          <h1 className="headline-oneline">{t.verifyTitle}</h1>
-          <p className="page-lead">{t.verifyLead}</p>
-        </Reveal>
+    <section id="verification-workspace" className="try-lab__section" aria-labelledby="verification-workspace-title">
+      <div className="try-lab__section-head">
+        <div>
+          <h2 id="verification-workspace-title" tabIndex={-1}>{lab.workspace}</h2>
+          <p>{lab.workspaceLead}</p>
+        </div>
       </div>
 
-      <Reveal className="vflow" delay={40}>
+      <div className="vflow">
         <div className="vgrid">
           <DropCard
             id="verify-image"
@@ -327,6 +316,7 @@ export function VerifyPage() {
             onClear={() => { setImage(null); setThumb(null); setDims(null); setOutcome(null) }}
             clearLabel={t.verifyClear}
             replaceLabel={t.verifyReplace}
+            disabled={busy || sampleBusy}
           />
           <DropCard
             id="verify-manifest"
@@ -342,6 +332,7 @@ export function VerifyPage() {
             onClear={() => { setManifest(null); setOutcome(null) }}
             clearLabel={t.verifyClear}
             replaceLabel={t.verifyReplace}
+            disabled={busy || sampleBusy}
           />
         </div>
 
@@ -350,31 +341,32 @@ export function VerifyPage() {
           <div className="vbar__actions">
             <span className="vbar__samples">
               <span className="vbar__samplelabel">{sampleBusy ? t.verifyLoadingSample : t.verifyTrySample}</span>
-              <button type="button" className="vbar__sample" onClick={() => void loadSample('lsb')} disabled={sampleBusy}>{t.verifySampleLsb}</button>
-              <button type="button" className="vbar__sample" onClick={() => void loadSample('tampered')} disabled={sampleBusy}>{t.verifySampleTampered}</button>
-              <button type="button" className="vbar__sample" onClick={() => void loadSample('manifest')} disabled={sampleBusy}>{t.verifySampleManifest}</button>
+              <button type="button" className="vbar__sample" onClick={() => void loadSample('lsb')} disabled={sampleBusy || busy}>{t.verifySampleLsb}</button>
+              <button type="button" className="vbar__sample" onClick={() => void loadSample('tampered')} disabled={sampleBusy || busy}>{t.verifySampleTampered}</button>
+              <button type="button" className="vbar__sample" onClick={() => void loadSample('manifest')} disabled={sampleBusy || busy}>{t.verifySampleManifest}</button>
             </span>
             <button
               type="button"
               className="cta-btn cta-btn--primary cta-btn--wide"
               onClick={() => void onRun()}
-              disabled={!image || busy}
+              disabled={!image || busy || sampleBusy}
             >
               {busy ? t.verifyRunning : t.verifyRun}
             </button>
           </div>
         </div>
-      </Reveal>
+      </div>
+      {error && <p className="try-lab__error" role="alert">{lab[error]}</p>}
 
       {outcome ? (
-        <div className={`vresult vresult--${verdict}`} aria-live="polite">
+        <div className={`vresult vresult--${verdict}`} data-outcome={outcome.kind} aria-live="polite">
           <div className="vresult__head">
             <span className="vresult__label">{t.verifyResultTitle}</span>
-            <span className="vresult__demo">{L ? t.verifyMethodLsb : t.verifyStatusDemo}</span>
+            <span className="vresult__demo">{outcome.method === 'lsb' ? t.verifyMethodLsb : outcome.method === 'manifest' ? t.verifyMethodManifest : t.verifyHashLabel}</span>
           </div>
           <div className="vresult__verdict">
             <span className="vresult__dot" aria-hidden="true" />
-            <h2>{title}</h2>
+            <h3>{title}</h3>
           </div>
           <p className="vresult__msg">{msg}</p>
 
@@ -409,8 +401,8 @@ export function VerifyPage() {
                 </div>
                 {outcome.manifest.contentHash ? <div><dt>{t.verifyManifestHashLabel}</dt><dd className="mono">{outcome.manifest.contentHash}</dd></div> : null}
                 {outcome.manifest.manifestId ? <div><dt>{t.verifyManifestIdLabel}</dt><dd>{outcome.manifest.manifestId}</dd></div> : null}
-                {outcome.manifest.signer ? <div><dt>{t.verifySignerLabel}</dt><dd>{outcome.manifest.signer}</dd></div> : null}
-                {outcome.manifest.timestamp ? <div><dt>{t.verifyTimeLabel}</dt><dd>{outcome.manifest.timestamp}</dd></div> : null}
+                {outcome.manifest.signer ? <div><dt>{lab.reportedSigner}</dt><dd>{outcome.manifest.signer} · {lab.unverifiedField}</dd></div> : null}
+                {outcome.manifest.timestamp ? <div><dt>{lab.reportedTime}</dt><dd>{outcome.manifest.timestamp} · {lab.unverifiedField}</dd></div> : null}
               </>
             ) : (
               <div><dt>{t.verifyMatchLabel}</dt><dd>{t.verifyNoManifestNote}</dd></div>
@@ -423,17 +415,9 @@ export function VerifyPage() {
             </button>
             {outcome.kind !== 'attested' ? <Link className="cta-btn cta-btn--wide" to="/introduce">{t.verifyCtaLearn}</Link> : null}
           </div>
-          {L ? <p className="verify-note">{t.verifyLsbPreview}</p> : null}
-          <p className="verify-note">{t.verifyDemoNote}</p>
+          {L ? <p className="verify-note">{lab.embeddedNote}</p> : null}
         </div>
       ) : null}
-
-      <Reveal className="page-cta-wrap" delay={40}>
-        <PageCta
-          secondary={{ to: '/introduce', label: t.ctaSeeIntroduce }}
-          tertiary={{ to: '/partnership', label: t.ctaSeePartner }}
-        />
-      </Reveal>
     </section>
   )
 }

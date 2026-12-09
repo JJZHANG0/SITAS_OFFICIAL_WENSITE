@@ -42,7 +42,7 @@ npm run preview  # preview production build
 - Theme and language persist in `localStorage`
 - Exact English copy from the live site; Chinese UI strings included
 - Decorative elements: pixel-field, tech-raster, device-model, comparison scan-line, orb, timeline
-- `mailto:partnerships@sitas.bio` on Partnership CTA
+- Official contact for Partnership and site CTAs is configured in `src/lib/contact.ts`.
 - Assets in `public/`: logo, favicon, og image, hero dark/light art
 
 ## Notes

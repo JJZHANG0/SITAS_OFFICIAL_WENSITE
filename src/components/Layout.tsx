@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Header } from './Header'
+import { SiteFooter } from './SiteFooter'
 import { useSite } from '../context/SiteContext'
 
 export function Layout() {
@@ -11,11 +12,12 @@ export function Layout() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior })
   }, [pathname])
   return (
-    <main className="site" data-theme={theme} data-lang={lang}>
+    <div className="site" data-theme={theme} data-lang={lang}>
       <Header />
-      <div className="page-shell">
+      <main className="page-shell">
         <Outlet />
-      </div>
-    </main>
+      </main>
+      <SiteFooter />
+    </div>
   )
 }

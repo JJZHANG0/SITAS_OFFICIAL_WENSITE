@@ -1,0 +1,21 @@
+{
+  "schema": "sitas.manifest/0.1",
+  "manifestId": "MF-FEATURES-ALGAE-DEMO",
+  "file": "algae-micrograph.webp",
+  "contentHash": "6f1f2850fb66050a709d9b10a7031ce25f1e22b8b93a7fc0cb4e446454e29295",
+  "algorithm": "SHA-256",
+  "width": 1152,
+  "height": 864,
+  "capturedAt": null,
+  "signature": {
+    "alg": "ECDSA P-256",
+    "value": "DEMO-SIGNATURE-NOT-VERIFIED-IN-BROWSER"
+  },
+  "tsa": null,
+  "source": {
+    "author": "Luis A. Dumois N.",
+    "url": "https://www.pexels.com/photo/microscopic-view-of-algae-specimen-34092912/",
+    "license": "https://www.pexels.com/license/",
+    "preparation": "Resized and padded for the demonstration. The separate comparison file contains one copied region."
+  }
+}

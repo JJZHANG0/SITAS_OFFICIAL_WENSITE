@@ -1,0 +1,3 @@
+Initial desktop visit progressed through read/check/brand and Explore focused stage one
+Reload and Pro Back replay opening and retain progress. BFCache restore: true Formal opening still plays once per tab.
+Mobile reduced motion starts on brand, then hands keyboard focus to static product gallery

@@ -7,9 +7,14 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "lab:check": "tsc -p demos/animation-lab/tsconfig.json",
+    "lab:build": "vite build --config demos/animation-lab/vite.config.ts",
+    "experience:check": "tsc -p demos/introduce-experience/tsconfig.json",
+    "experience:build": "vite build --config demos/introduce-experience/vite.config.ts"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
     "jspdf": "^2.5.2",
     "qrcode": "^1.5.4",
     "react": "^19.2.8",
@@ -23,10 +28,12 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
+    "@types/three": "0.187.0",
     "@vitejs/plugin-react": "^6.1.1",
     "oxlint": "^1.81.0",
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.3",
+    "three": "0.187.0",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2",
     "vite": "^8.3.0"

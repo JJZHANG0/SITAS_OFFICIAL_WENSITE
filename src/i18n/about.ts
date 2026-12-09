@@ -1,0 +1,48 @@
+export const aboutCopy = {
+  en: {
+    heroPhotoAlt: 'Gloved hands adjusting a microscope in a research lab',
+    valuesLabel: '01 / What we believe in',
+    valuesTitle: ['Scientific Evidence', 'Should Be Verifiable.'],
+    valuesLead: 'At VeriSci, we believe that trust in scientific research begins with the integrity of its evidence. SITAS is our approach to making scientific images traceable and verifiable from the moment of capture.',
+    values: [
+      ['Integrity', 'Preserve original evidence and connect scientific images with their provenance records.'],
+      ['Precision', 'Enable reliable checks between scientific images and their associated records.'],
+      ['Transparency', 'Make verification results understandable, including what they establish and what still requires human judgment.'],
+    ],
+    missionLabel: '02 / Why we exist',
+    missionTitle: 'Building a More Trusted Scientific Future.',
+    mission: ['Our Mission', 'To make scientific images verifiable from the moment of capture, enabling researchers to preserve evidence and verify its integrity throughout the research process.'],
+    vision: ['Our Vision', 'To make verifiable image provenance a standard part of scientific imaging, connecting laboratories, research institutions and publishing communities through greater transparency.'],
+    teamLabel: '03 / Our team members',
+    teamTitle: 'The People Behind the Science.',
+    teamLead: 'Bringing together expertise in imaging, cryptography and research integrity, we are united by a shared commitment to making scientific evidence more trustworthy and verifiable.',
+    instructions: 'Drag · Swing · Flip',
+    staticInstructions: 'Drag the badge · Tap or click to flip',
+    flip: 'Flip badge',
+    profile: 'Learn more',
+  },
+  zh: {
+    heroPhotoAlt: '研究人员戴着手套调整实验室里的显微镜',
+    valuesLabel: '01 / 我们相信什么',
+    valuesTitle: ['让科研证据', '经得起核验。'],
+    valuesLead: 'VeriSci 相信，科研信任始于证据的完整性。SITAS 是我们为实现科研图像从采集源头即可追溯、可以核验而提出的解决方案。',
+    values: [
+      ['诚信', '保留原始科研证据，让图像与其来源记录保持关联。'],
+      ['精准', '让科研图像与对应记录能够得到可靠核验。'],
+      ['透明', '清晰呈现核验结果，说明能够确认的内容，以及仍需人工判断的部分。'],
+    ],
+    missionLabel: '02 / 我们为何而存在',
+    missionTitle: '构建更加可信的科研未来。',
+    mission: ['我们的使命', '让科研图像从采集时刻开始具备可核验性，帮助科研人员保留证据，并在科研过程中核验图像完整性。'],
+    vision: ['我们的愿景', '让可核验的图像来源记录成为科研成像的常规组成，通过更高的透明度连接实验室、科研机构与学术出版生态。'],
+    teamLabel: '03 / 我们的团队',
+    teamTitle: '科研创新背后的我们。',
+    teamLead: '我们汇聚成像、密码学及科研诚信领域的知识与能力，共同致力于让科研证据更加可信、可核验。',
+    instructions: '拖拽 · 摆动 · 翻转',
+    staticInstructions: '按住工牌拖拽 · 点击翻面',
+    flip: '翻转工牌',
+    profile: '了解更多',
+  },
+} as const
+
+export type AboutCopy = (typeof aboutCopy)[keyof typeof aboutCopy]

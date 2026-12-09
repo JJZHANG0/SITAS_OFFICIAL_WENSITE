@@ -1,10 +1,46 @@
+import { contactMailto } from '../lib/contact'
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { Reveal } from '../components/Reveal'
-import { VisualSlot } from '../components/VisualSlot'
 import { PageCta } from '../components/PageCta'
 import { useSite } from '../context/SiteContext'
+import { verificationSamples } from '../lib/verificationSamples'
+import basicScene from '../assets/products/basic-white-scene.jpg'
+import proScene from '../assets/products/pro-white-scene.jpg'
+import basicCapture from '../assets/products/basic-capture.jpg'
+import basicAttest from '../assets/partnership/basic-eyepiece.jpg'
+import proCapture from '../assets/partnership/research.webp'
+import proAttest from '../assets/products/pro-attest.jpg'
+import proVerify from '../assets/companion/04-difference-map.webp'
 
 export type ProductTier = 'basic' | 'pro'
+
+const workflowImages = {
+  basic: [basicCapture, basicAttest, verificationSamples.manifest],
+  pro: [proCapture, proAttest, proVerify],
+}
+
+function ProductWorkflow({ tier, steps }: { tier: ProductTier; steps: [string, string][] }) {
+  const [active, setActive] = useState<number | null>(null)
+
+  return <div className="pd-how">
+    {steps.map(([title, body], i) => {
+      const open = active === i
+      const id = `pd-${tier}-step-${i}`
+
+      return <article className="pd-how__step" key={i} data-open={open}>
+        <img src={workflowImages[tier][i]} alt="" loading="lazy" decoding="async" />
+        <div className="pd-how__copy">
+          <h3><button type="button" aria-expanded={open} aria-controls={id}
+            onClick={() => setActive(open ? null : i)}>{title}</button></h3>
+          <div className="pd-how__description" id={id} aria-hidden={!open}>
+            <div><p>{body}</p></div>
+          </div>
+        </div>
+      </article>
+    })}
+  </div>
+}
 
 export function ProductDetailPage({ tier }: { tier: ProductTier }) {
   const { t } = useSite()
@@ -15,15 +51,13 @@ export function ProductDetailPage({ tier }: { tier: ProductTier }) {
 
   return (
     <section className="slide page-deep product-detail visible" id={`product-${tier}`}>
-      <div className="page-no">{d.pageNo}</div>
-
       <div className="pd-hero">
         <Reveal className="pd-hero__copy">
           <p className="eyebrow">{d.kicker}</p>
           <h1 className="headline-oneline">{d.title}</h1>
           <p className="page-lead">{d.lead}</p>
           <div className="pd-hero__actions">
-            <a className="cta-btn cta-btn--primary cta-btn--wide" href="mailto:partnerships@sitas.bio">
+            <a className="cta-btn cta-btn--primary cta-btn--wide" href={contactMailto}>
               {t.ctaPilot}
             </a>
             <Link className="cta-btn cta-btn--ghost" to={other.to}>
@@ -32,7 +66,13 @@ export function ProductDetailPage({ tier }: { tier: ProductTier }) {
           </div>
         </Reveal>
         <Reveal className="pd-hero__visual" delay={60}>
-          <VisualSlot label={d.heroVisual} ratio="wide" />
+          <img
+            src={tier === 'basic' ? basicScene : proScene}
+            alt={d.heroAlt}
+            width={1536}
+            height={1024}
+            fetchPriority="high"
+          />
         </Reveal>
       </div>
 
@@ -50,18 +90,7 @@ export function ProductDetailPage({ tier }: { tier: ProductTier }) {
 
       <Reveal className="pd-section" delay={40}>
         <p className="eyebrow">{d.howTitle}</p>
-        <div className="pd-how">
-          {d.howSteps.map(([title, body], i) => (
-            <article key={title} className="pd-how__step">
-              <span className="pd-how__idx">0{i + 1}</span>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </div>
-        <div className="pd-how__visual">
-          <VisualSlot label={d.howVisual} ratio="wide" />
-        </div>
+        <ProductWorkflow key={tier} tier={tier} steps={d.howSteps} />
       </Reveal>
 
       <Reveal className="pd-section" delay={40}>
@@ -80,7 +109,7 @@ export function ProductDetailPage({ tier }: { tier: ProductTier }) {
         <p className="pd-cta__lead">{d.ctaLead}</p>
         <PageCta
           primaryLabel={t.ctaTalk}
-          secondary={{ to: '/verify', label: t.ctaVerifyImage }}
+          secondary={{ to: '/try-sitas#verification-workspace', label: t.ctaVerifyImage }}
           tertiary={{ to: '/partnership', label: t.ctaSeePartner }}
         />
       </Reveal>

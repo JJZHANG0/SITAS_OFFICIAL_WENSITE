@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "units": "metres",
+  "local_axis_in_blender": "Z-up, front -Y",
+  "local_axis_in_glb": "Y-up, front +Z; world conversion (x,z,-y)",
+  "part_groups": {
+    "Camera": {
+      "object": "04_Camera_and_Optics",
+      "parent": "SITAS_Basic",
+      "cad_solid": "摄像头-1-solid1",
+      "local_rotation_euler_xyz_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Cover": {
+      "object": "06_L_Shaped_Exterior_Cover",
+      "parent": "SITAS_Basic",
+      "cad_solid": "盖-1-solid1",
+      "local_rotation_euler_xyz_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "Housing": {
+      "object": "01_Housing_and_Integral_Eyepiece_Socket",
+      "parent": "SITAS_Basic",
+      "cad_solid": "外壳-1-solid1",
+      "local_rotation_euler_xyz_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "OLED": {
+      "object": "03_OLED_Display_Assembly",
+      "parent": "SITAS_Basic",
+      "cad_solid": "oled-1-solid1",
+      "local_rotation_euler_xyz_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "PowerSwitch": {
+      "object": "02_Top_Power_Switch",
+      "parent": "SITAS_Basic",
+      "cad_solid": "电源开关-1-solid1",
+      "local_rotation_euler_xyz_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "RetainingBracket": {
+      "object": "07_Internal_Retaining_Bracket",
+      "parent": "SITAS_Basic",
+      "cad_solid": "固定-1-solid1",
+      "local_rotation_euler_xyz_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "SideButton": {
+      "object": "05_Side_Function_Button",
+      "parent": "SITAS_Basic",
+      "cad_solid": "按钮-1-solid1",
+      "local_rotation_euler_xyz_radians": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "local_scale_xyz": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "states": {
+    "Assembled": {
+      "Camera": {
+        "local_xyz_blender": [
+          0.0,
+          -0.005,
+          0.035999998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.005,
+          0.035999998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.035999998,
+          0.005
+        ]
+      },
+      "Cover": {
+        "local_xyz_blender": [
+          0.0,
+          -0.022,
+          0.057999998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.022,
+          0.057999998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.057999998,
+          0.022
+        ]
+      },
+      "Housing": {
+        "local_xyz_blender": [
+          0.0,
+          0.0,
+          0.043000001
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          0.0,
+          0.043000001
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.043000001,
+          -0.0
+        ]
+      },
+      "OLED": {
+        "local_xyz_blender": [
+          0.0,
+          -0.02,
+          0.071539998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.02,
+          0.071539998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.071539998,
+          0.02
+        ]
+      },
+      "PowerSwitch": {
+        "local_xyz_blender": [
+          0.0,
+          0.002,
+          0.088
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          0.002,
+          0.088
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.088,
+          -0.002
+        ]
+      },
+      "RetainingBracket": {
+        "local_xyz_blender": [
+          0.0,
+          -0.0033,
+          0.041999999
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.0033,
+          0.041999999
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.041999999,
+          0.0033
+        ]
+      },
+      "SideButton": {
+        "local_xyz_blender": [
+          -0.02,
+          -0.01605,
+          0.05407
+        ],
+        "position_xyz_blender_world": [
+          -0.02,
+          -0.01605,
+          0.05407
+        ],
+        "position_xyz_gltf_world": [
+          -0.02,
+          0.05407,
+          0.01605
+        ]
+      }
+    },
+    "Semi-Exploded": {
+      "Camera": {
+        "local_xyz_blender": [
+          0.0,
+          -0.005,
+          0.035999998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.005,
+          0.035999998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.035999998,
+          0.005
+        ]
+      },
+      "Cover": {
+        "local_xyz_blender": [
+          0.0,
+          -0.131999999,
+          0.057999998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.131999999,
+          0.057999998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.057999998,
+          0.131999999
+        ]
+      },
+      "Housing": {
+        "local_xyz_blender": [
+          0.0,
+          0.0,
+          0.043000001
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          0.0,
+          0.043000001
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.043000001,
+          -0.0
+        ]
+      },
+      "OLED": {
+        "local_xyz_blender": [
+          0.0,
+          -0.096000001,
+          0.071539998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.096000001,
+          0.071539998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.071539998,
+          0.096000001
+        ]
+      },
+      "PowerSwitch": {
+        "local_xyz_blender": [
+          0.0,
+          0.002,
+          0.136999995
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          0.002,
+          0.136999995
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.136999995,
+          -0.002
+        ]
+      },
+      "RetainingBracket": {
+        "local_xyz_blender": [
+          0.0,
+          -0.0033,
+          0.041999999
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.0033,
+          0.041999999
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.041999999,
+          0.0033
+        ]
+      },
+      "SideButton": {
+        "local_xyz_blender": [
+          -0.02,
+          -0.01605,
+          0.05407
+        ],
+        "position_xyz_blender_world": [
+          -0.02,
+          -0.01605,
+          0.05407
+        ],
+        "position_xyz_gltf_world": [
+          -0.02,
+          0.05407,
+          0.01605
+        ]
+      }
+    },
+    "Fully Exploded": {
+      "Camera": {
+        "local_xyz_blender": [
+          0.0,
+          -0.056000002,
+          0.039000001
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.056000002,
+          0.039000001
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.039000001,
+          0.056000002
+        ]
+      },
+      "Cover": {
+        "local_xyz_blender": [
+          0.0,
+          -0.131999999,
+          0.057999998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.131999999,
+          0.057999998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.057999998,
+          0.131999999
+        ]
+      },
+      "Housing": {
+        "local_xyz_blender": [
+          0.0,
+          0.0,
+          0.043000001
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          0.0,
+          0.043000001
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.043000001,
+          -0.0
+        ]
+      },
+      "OLED": {
+        "local_xyz_blender": [
+          0.0,
+          -0.096000001,
+          0.071539998
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.096000001,
+          0.071539998
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.071539998,
+          0.096000001
+        ]
+      },
+      "PowerSwitch": {
+        "local_xyz_blender": [
+          0.0,
+          0.002,
+          0.136999995
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          0.002,
+          0.136999995
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.136999995,
+          -0.002
+        ]
+      },
+      "RetainingBracket": {
+        "local_xyz_blender": [
+          0.0,
+          -0.054299999,
+          0.067000002
+        ],
+        "position_xyz_blender_world": [
+          0.0,
+          -0.054299999,
+          0.067000002
+        ],
+        "position_xyz_gltf_world": [
+          0.0,
+          0.067000002,
+          0.054299999
+        ]
+      },
+      "SideButton": {
+        "local_xyz_blender": [
+          -0.035,
+          -0.061050002,
+          0.055070002
+        ],
+        "position_xyz_blender_world": [
+          -0.035,
+          -0.061050002,
+          0.055070002
+        ],
+        "position_xyz_gltf_world": [
+          -0.035,
+          0.055070002,
+          0.061050002
+        ]
+      }
+    }
+  },
+  "clips": {
+    "Explode": {
+      "seconds": 4.6,
+      "channels": [
+        "Camera",
+        "Cover",
+        "OLED",
+        "PowerSwitch",
+        "RetainingBracket",
+        "SideButton"
+      ]
+    },
+    "Assemble": {
+      "seconds": 4.6,
+      "channels": [
+        "Camera",
+        "Cover",
+        "OLED",
+        "PowerSwitch",
+        "RetainingBracket",
+        "SideButton"
+      ]
+    },
+    "Explode_Optimized": {
+      "seconds": 5.8,
+      "channels": [
+        "Camera",
+        "Cover",
+        "OLED",
+        "PowerSwitch",
+        "RetainingBracket",
+        "SideButton"
+      ]
+    },
+    "Assemble_Optimized": {
+      "seconds": 5.8,
+      "channels": [
+        "Camera",
+        "Cover",
+        "OLED",
+        "PowerSwitch",
+        "RetainingBracket",
+        "SideButton"
+      ]
+    }
+  }
+}

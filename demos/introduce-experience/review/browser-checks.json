@@ -1,0 +1,285 @@
+{
+  "version": "158.0.8127.37",
+  "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+  "checks": [
+    {
+      "name": "First visit and real WebGL",
+      "extra": {
+        "version": "158.0.8127.37",
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)"
+      }
+    },
+    {
+      "name": "Native wheel forward, fast jump, reverse and stopping",
+      "extra": {
+        "stopped": 0.186728
+      }
+    },
+    {
+      "name": "Real theme menu during fragmentation, same canvas and scroll"
+    },
+    {
+      "name": "Black reveal position and theme survive refresh"
+    },
+    {
+      "name": "Pro language toggle, real detail route and history restoration"
+    },
+    {
+      "name": "Sticky release, inspector and all quality controls"
+    },
+    {
+      "name": "Deterministic reverse and renderer resources stable",
+      "extra": {
+        "geometries": 43,
+        "textures": 6,
+        "boundaries": {
+          "0.10": {
+            "beforeToAtPct": 0.034,
+            "atToAfterPct": 0
+          },
+          "0.30": {
+            "beforeToAtPct": 0,
+            "atToAfterPct": 0
+          },
+          "0.50": {
+            "beforeToAtPct": 1.473,
+            "atToAfterPct": 1.56
+          },
+          "0.63": {
+            "beforeToAtPct": 0.019,
+            "atToAfterPct": 0.382
+          },
+          "0.83": {
+            "beforeToAtPct": 0,
+            "atToAfterPct": 0.257
+          }
+        }
+      }
+    },
+    {
+      "name": "Desktop performance",
+      "extra": {
+        "samples": 117,
+        "medianFPS": 60,
+        "minFPS": 60,
+        "medianCPUms": 0.5,
+        "maxDrawCalls": 41,
+        "maxTriangles": 64944,
+        "dpr": 1,
+        "perStage": [
+          {
+            "stage": 1,
+            "samples": 11,
+            "medianFPS": 60,
+            "maxTriangles": 3586
+          },
+          {
+            "stage": 2,
+            "samples": 24,
+            "medianFPS": 60,
+            "maxTriangles": 30038
+          },
+          {
+            "stage": 3,
+            "samples": 23,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 4,
+            "samples": 15,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 5,
+            "samples": 24,
+            "medianFPS": 60,
+            "maxTriangles": 64944
+          },
+          {
+            "stage": 6,
+            "samples": 20,
+            "medianFPS": 60,
+            "maxTriangles": 21646
+          }
+        ]
+      }
+    },
+    {
+      "name": "Touch scroll and mobile performance",
+      "extra": {
+        "touch": 0.119858,
+        "samples": 116,
+        "medianFPS": 60,
+        "minFPS": 60,
+        "medianCPUms": 0.5,
+        "maxDrawCalls": 41,
+        "maxTriangles": 49456,
+        "dpr": 0.75,
+        "perStage": [
+          {
+            "stage": 1,
+            "samples": 11,
+            "medianFPS": 60,
+            "maxTriangles": 2116
+          },
+          {
+            "stage": 2,
+            "samples": 24,
+            "medianFPS": 60,
+            "maxTriangles": 28568
+          },
+          {
+            "stage": 3,
+            "samples": 23,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 4,
+            "samples": 15,
+            "medianFPS": 60,
+            "maxTriangles": 13228
+          },
+          {
+            "stage": 5,
+            "samples": 23,
+            "medianFPS": 60,
+            "maxTriangles": 49456
+          },
+          {
+            "stage": 6,
+            "samples": 20,
+            "medianFPS": 60,
+            "maxTriangles": 21646
+          }
+        ]
+      }
+    },
+    {
+      "name": "Reduced motion, unavailable WebGL, and severe frame-scheduling fallback"
+    },
+    {
+      "name": "Existing intro, nav dropdown, Basic detail and actual image verification"
+    }
+  ],
+  "boundaries": {
+    "0.10": {
+      "beforeToAtPct": 0.034,
+      "atToAfterPct": 0
+    },
+    "0.30": {
+      "beforeToAtPct": 0,
+      "atToAfterPct": 0
+    },
+    "0.50": {
+      "beforeToAtPct": 1.473,
+      "atToAfterPct": 1.56
+    },
+    "0.63": {
+      "beforeToAtPct": 0.019,
+      "atToAfterPct": 0.382
+    },
+    "0.83": {
+      "beforeToAtPct": 0,
+      "atToAfterPct": 0.257
+    }
+  },
+  "performance": {
+    "desktop": {
+      "samples": 117,
+      "medianFPS": 60,
+      "minFPS": 60,
+      "medianCPUms": 0.5,
+      "maxDrawCalls": 41,
+      "maxTriangles": 64944,
+      "dpr": 1,
+      "perStage": [
+        {
+          "stage": 1,
+          "samples": 11,
+          "medianFPS": 60,
+          "maxTriangles": 3586
+        },
+        {
+          "stage": 2,
+          "samples": 24,
+          "medianFPS": 60,
+          "maxTriangles": 30038
+        },
+        {
+          "stage": 3,
+          "samples": 23,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 4,
+          "samples": 15,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 5,
+          "samples": 24,
+          "medianFPS": 60,
+          "maxTriangles": 64944
+        },
+        {
+          "stage": 6,
+          "samples": 20,
+          "medianFPS": 60,
+          "maxTriangles": 21646
+        }
+      ]
+    },
+    "mobile": {
+      "samples": 116,
+      "medianFPS": 60,
+      "minFPS": 60,
+      "medianCPUms": 0.5,
+      "maxDrawCalls": 41,
+      "maxTriangles": 49456,
+      "dpr": 0.75,
+      "perStage": [
+        {
+          "stage": 1,
+          "samples": 11,
+          "medianFPS": 60,
+          "maxTriangles": 2116
+        },
+        {
+          "stage": 2,
+          "samples": 24,
+          "medianFPS": 60,
+          "maxTriangles": 28568
+        },
+        {
+          "stage": 3,
+          "samples": 23,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 4,
+          "samples": 15,
+          "medianFPS": 60,
+          "maxTriangles": 13228
+        },
+        {
+          "stage": 5,
+          "samples": 23,
+          "medianFPS": 60,
+          "maxTriangles": 49456
+        },
+        {
+          "stage": 6,
+          "samples": 20,
+          "medianFPS": 60,
+          "maxTriangles": 21646
+        }
+      ]
+    }
+  }
+}

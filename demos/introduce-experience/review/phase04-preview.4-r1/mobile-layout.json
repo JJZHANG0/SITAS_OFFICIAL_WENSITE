@@ -1,0 +1,30 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "kind": "portrait",
+    "layout": {
+      "height": 4515,
+      "viewportHeight": 844,
+      "deviceMemory": 16,
+      "dpr": 1.1487179487179486
+    },
+    "ctaGap": 25
+  },
+  {
+    "viewport": [
+      844,
+      390
+    ],
+    "kind": "landscape",
+    "layout": {
+      "height": 2087,
+      "viewportHeight": 390,
+      "deviceMemory": 16,
+      "dpr": 1.1492890995260663
+    },
+    "ctaGap": 7
+  }
+]

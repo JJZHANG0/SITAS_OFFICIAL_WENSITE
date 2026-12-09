@@ -1,88 +1,141 @@
-import { TechRaster } from '../components/TechRaster'
+import { useId, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Arrow } from '../components/Arrow'
 import { Reveal } from '../components/Reveal'
-import { VisualSlot } from '../components/VisualSlot'
-import { PageCta } from '../components/PageCta'
+import { AttestCard, EvidenceHero, LocalizeCard, OriginalPair, VerifyCard } from '../components/features/EvidenceVisuals'
 import { useSite } from '../context/SiteContext'
+import { scienceCopy, type ScienceCopy } from '../i18n/features'
+import hardware from '../assets/products/basic-capture.jpg'
+import companion from '../assets/companion/03-live-view.webp'
+import workspace from '../assets/features/workspace.webp'
+import research from '../assets/partnership/institutional-lab.jpg'
+import publishing from '../assets/partnership/publication-review.jpg'
+import optics from '../assets/partnership/integration.webp'
+import './features-science.css'
+
+const architectureImages = [hardware, companion, workspace]
+const applicationImages = [research, publishing, optics]
+
+function SystemArchitecture({ words: w }: { words: ScienceCopy }) {
+  return <section className="science-band science-architecture" aria-labelledby="science-architecture">
+    <Reveal className="science-section-head">
+      <p className="science-label">{w.architecture}</p>
+      <h2 id="science-architecture">{w.architectureTitle}</h2>
+      <p>{w.architectureLead}</p>
+    </Reveal>
+    <ol className="science-flow">
+      {w.modules.map((module, i) => (
+        <li key={i}>
+          <p className="science-flow__step"><span aria-hidden="true" />{module.step}</p>
+          <div className="science-flow__picture">
+            <img src={architectureImages[i]} alt={module.alt} loading="lazy" decoding="async" />
+          </div>
+          <h3>{module.name}</h3>
+          <p>{module.detail}</p>
+        </li>
+      ))}
+    </ol>
+    <div className="science-roadmap">
+      <p className="science-label">{w.roadmap}</p>
+      <div><h3>{w.roadmapTitle}</h3><p>{w.roadmapBody}</p></div>
+    </div>
+  </section>
+}
+
+function ApplicationCard({ name, image, value, detail }: {
+  name: string; image: string; value: string; detail: string
+}) {
+  const id = useId()
+  const [hovered, setHovered] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const expanded = hovered || pinned
+
+  return <article className="science-application" data-expanded={expanded}
+    onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }}
+    onPointerLeave={() => setHovered(false)}>
+    <div className="science-application__photo">
+      <img src={image} alt="" loading="lazy" decoding="async" />
+      <p id={id} aria-hidden={!expanded}>{detail}</p>
+    </div>
+    <div className="science-application__copy">
+      <h3><button type="button" aria-expanded={expanded} aria-controls={id}
+        onClick={() => {
+          if (pinned) setHovered(false)
+          setPinned(!pinned)
+        }}>{name}<span aria-hidden="true">{expanded ? '−' : '+'}</span></button></h3>
+      <p>{value}</p>
+    </div>
+  </article>
+}
 
 export function ProductPage() {
-  const { t } = useSite()
-  const logoSrc = `${import.meta.env.BASE_URL}sitas-logo-transparent.png`
+  const { lang, t } = useSite()
+  const w = scienceCopy[lang]
 
   return (
-    <section className="slide page-deep product-section visible" id="product">
-      <div className="page-no">02 / PRODUCT</div>
+    <article className="science-page" id="product">
+      <section className="science-band science-hero" aria-labelledby="science-heading">
+        <div className="science-hero__copy">
+          <p className="science-label">{w.heroLabel}</p>
+          <h1 id="science-heading">{w.title}</h1>
+          <p className="science-hero__summary">{w.summary}</p>
+          <p className="science-hero__lead">{w.lead}</p>
+          <a className="science-button science-button--primary" href="#core-technologies">
+            {w.explore}<span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <EvidenceHero words={w} />
+      </section>
 
-      <div className="page-hero-row">
-        <Reveal className="product-heading page-hero">
-          <p className="eyebrow">{t.productKicker}</p>
-          <h1 className="headline-oneline">{t.productTitle}</h1>
-          <p className="page-lead">{t.productLead}</p>
+      <section className="science-band science-core" aria-labelledby="core-technologies">
+        <Reveal className="science-section-head">
+          <p className="science-label">{w.coreLabel}</p>
+          <h2 id="core-technologies" tabIndex={-1}>{w.coreTitle}</h2>
         </Reveal>
-      </div>
+        <div className="science-bento">
+          <AttestCard words={w} label={t.features[0][0]} />
+          <LocalizeCard words={w} label={t.features[1][0]} />
+          <VerifyCard words={w} label={t.features[2][0]} />
+        </div>
+      </section>
 
-      <Reveal className="flow-block" delay={60}>
-        <p className="eyebrow">{t.productFlowTitle}</p>
-        <div className="flow-rail">
-          {t.productFlow.map(([title, body], i) => (
-            <article key={title} className="flow-step">
-              <b>0{i + 1}</b>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
+      <SystemArchitecture words={w} />
+
+      <section className="science-band science-original" aria-labelledby="science-original">
+        <Reveal className="science-section-head">
+          <p className="science-label">{w.originalLabel}</p>
+          <h2 id="science-original">{w.originalTitle}</h2>
+          <p>{w.originalBody}</p>
+        </Reveal>
+        <OriginalPair words={w} />
+      </section>
+
+      <section className="science-band science-applications" aria-labelledby="science-applications">
+        <Reveal className="science-section-head">
+          <p className="science-label">{w.applicationLabel}</p>
+          <h2 id="science-applications">{w.applicationTitle}</h2>
+        </Reveal>
+        <div className="science-application-list">
+          {w.scenarios.map(([value, detail], i) => (
+            <ApplicationCard key={i} name={t.partners[i][0]} image={applicationImages[i]}
+              value={value} detail={detail} />
           ))}
         </div>
-        <div className="flow-visual">
-          <VisualSlot label="VISUAL / CAPTURE → ATTEST → VERIFY" ratio="wide" />
+        <Link className="science-button" to="/cases">{w.seeCase}<Arrow /></Link>
+      </section>
+
+      <section className="science-band science-experience" aria-labelledby="science-experience">
+        <svg className="science-experience__lines" viewBox="0 0 1100 440" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-50 330H125l118-94h212l124 77h207l126-108h240M-50 374H191l106-76h128l139 91h301l89-64h198M-50 266H93l92-78h202l92 42h275l86-66h312" />
+          <circle cx="243" cy="236" r="4" /><circle cx="786" cy="313" r="4" /><circle cx="840" cy="164" r="4" />
+        </svg>
+        <div>
+          <p className="science-label">{w.experienceLabel}</p>
+          <h2 id="science-experience">{w.experienceTitle}</h2>
+          <p>{w.experienceLead}</p>
+          <Link className="science-button science-button--primary" to="/try-sitas">{t.navTry}<Arrow /></Link>
         </div>
-      </Reveal>
-
-      <div className="product-body-grid">
-        <Reveal className="product-object" delay={80}>
-          <div className="device-model">
-            <img src={logoSrc} alt="" />
-            <i />
-            <b>SITAS / 01</b>
-          </div>
-        </Reveal>
-
-        <Reveal className="feature-list" delay={120}>
-          {t.features.map(([title, body], i) => (
-            <article key={title}>
-              <b>0{i + 1}</b>
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          ))}
-        </Reveal>
-      </div>
-
-      <div className="spec-grid">
-        <Reveal className="deep-card" delay={40} as="article">
-          <span className="deep-card-label">{t.productHwTitle}</span>
-          <p>{t.productHwBody}</p>
-        </Reveal>
-        <Reveal className="deep-card" delay={100} as="article">
-          <span className="deep-card-label">{t.productSwTitle}</span>
-          <p>{t.productSwBody}</p>
-        </Reveal>
-        <Reveal className="deep-card" delay={160} as="article">
-          <span className="deep-card-label">{t.productAlcoaTitle}</span>
-          <p>{t.productAlcoaBody}</p>
-        </Reveal>
-        <Reveal className="deep-card deep-card--accent" delay={220} as="article">
-          <span className="deep-card-label">{t.productSecureTitle}</span>
-          <p>{t.productSecureBody}</p>
-        </Reveal>
-      </div>
-
-      <Reveal className="page-cta-wrap" delay={120}>
-        <PageCta
-          secondary={{ to: '/cases', label: t.ctaSeeVerify }}
-          tertiary={{ to: '/partnership', label: t.ctaSeePartner }}
-        />
-      </Reveal>
-
-      <TechRaster />
-    </section>
+      </section>
+    </article>
   )
 }

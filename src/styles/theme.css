@@ -1,0 +1,109 @@
+/* Semantic roles for every SITAS surface. Components consume roles rather than swatches. */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: #f4f2ed;
+  --bg-secondary: #faf9f6;
+  --bg-elevated: #ffffff;
+  --bg-accent: #e5e9df;
+  --bg-product: #edefe9;
+  --bg-nav: rgb(250 249 246 / 92%);
+  --text-primary: #222622;
+  --text-secondary: #454d46;
+  --text-muted: #656d66;
+  --accent-primary: #667b61;
+  --accent-secondary: #a9b7a1;
+  --accent-icon: #788d72;
+  --button-primary: #667b61;
+  --button-hover: #52674d;
+  --button-text: #ffffff;
+  --border-primary: #dedfd6;
+  --border-active: #a9b7a1;
+  --selection-bg: #e5e9df;
+  --footer-bg: #e5e9df;
+  --status-success: #28684d;
+  --status-success-bg: #dfeee5;
+  --status-warning: #92601b;
+  --status-warning-bg: #f6ebd6;
+  --status-error: #b24545;
+  --status-error-bg: #f5dede;
+  --status-neutral: #656d66;
+  --shadow-card: 0 8px 24px rgb(34 38 34 / 6%);
+  --shadow-glow: 0 0 24px rgb(169 183 161 / 15%);
+
+  --accent-ink: var(--button-hover);
+  --status-warning-ink: #785017;
+  --status-error-ink: #963a3a;
+  --panel-bg: var(--bg-secondary);
+  --field-bg: var(--bg-elevated);
+  --menu-bg: var(--bg-secondary);
+  --hero-gradient: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 55%, #e0e7da 100%);
+  --section-gradient: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-accent) 100%);
+  --product-spotlight: radial-gradient(ellipse at center, var(--bg-elevated) 0%, var(--bg-primary) 50%, #e2e7dd 100%);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #0b0d0c;
+  --bg-secondary: #121613;
+  --bg-elevated: #222a23;
+  --bg-accent: #181d19;
+  --bg-product: #101411;
+  --bg-nav: rgb(18 22 19 / 92%);
+  --text-primary: #f1f3ef;
+  --text-secondary: #cdd3ca;
+  --text-muted: #a4aca3;
+  --accent-primary: #b8c8b2;
+  --accent-secondary: #788d78;
+  --accent-icon: #b8c8b2;
+  --button-primary: #b8c8b2;
+  --button-hover: #d1ddcb;
+  --button-text: #151b15;
+  --border-primary: #303d32;
+  --border-active: #788d78;
+  --selection-bg: #2b352d;
+  --footer-bg: #090b0a;
+  --status-success: #8dd8b5;
+  --status-success-bg: #142c26;
+  --status-warning: #e9bc77;
+  --status-warning-bg: #30261b;
+  --status-error: #f09c9c;
+  --status-error-bg: #341f24;
+  --status-neutral: #a4aca3;
+  --shadow-card: 0 8px 24px rgb(0 0 0 / 28%);
+  --shadow-glow: 0 0 24px rgb(184 200 178 / 12%);
+
+  --accent-ink: var(--accent-primary);
+  --status-warning-ink: var(--status-warning);
+  --status-error-ink: var(--status-error);
+  --panel-bg: var(--bg-accent);
+  --field-bg: var(--bg-secondary);
+  --menu-bg: var(--bg-accent);
+  --hero-gradient: radial-gradient(ellipse at 75% 45%, var(--selection-bg) 0%, var(--bg-accent) 40%, var(--bg-primary) 80%);
+  --section-gradient: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-accent) 100%);
+  --product-spotlight: radial-gradient(ellipse at center, #45594a 0%, var(--bg-accent) 45%, var(--bg-primary) 85%);
+}
+
+:root,
+[data-theme] {
+  --focus-ring: var(--accent-ink);
+  --border-control: color-mix(in srgb, var(--accent-ink) 72%, var(--border-primary));
+  --technical-rule: color-mix(in srgb, var(--accent-secondary) 50%, var(--border-primary));
+  --theme-transition: 300ms cubic-bezier(.22, 1, .36, 1);
+
+  /* Compatibility aliases for the existing site styles. */
+  --bg: var(--bg-primary);
+  --surface: var(--panel-bg);
+  --surface2: var(--selection-bg);
+  --text: var(--text-primary);
+  --muted: var(--text-muted);
+  --line: var(--border-primary);
+  --paper: var(--bg-product);
+  --paperText: var(--text-primary);
+  --header: var(--bg-nav);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root,
+  [data-theme] { --theme-transition: 0s; }
+}

@@ -1,94 +1,76 @@
-import { Logo } from '../components/Logo'
+import { useId, useState } from 'react'
 import { Reveal } from '../components/Reveal'
-import { VisualSlot } from '../components/VisualSlot'
-import { PageCta } from '../components/PageCta'
-import { useSite } from '../context/SiteContext'
 import { TeamSection } from '../components/TeamSection'
-import { VerisciCluster } from '../components/VerisciCluster'
-import { ProductOrbit } from '../components/ProductOrbit'
-import '../components/about-company.css'
+import { useSite } from '../context/SiteContext'
+import { aboutCopy } from '../i18n/about'
+import microscopePhoto from '../assets/about/microscope.jpg'
+import missionPhoto from '../assets/about/mission.jpg'
+import visionPhoto from '../assets/about/vision.jpg'
+import './about.css'
+
+function AboutIdea({ title, body, image }: { title: string; body: string; image: string }) {
+  const contentId = useId()
+  const [hovered, setHovered] = useState(false)
+  const [pinned, setPinned] = useState(false)
+  const open = hovered || pinned
+
+  return <article className="about-idea" data-open={open}
+    onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true) }}
+    onPointerLeave={() => setHovered(false)}>
+    <img src={image} alt="" loading="lazy" decoding="async" />
+    <div className="about-idea__copy">
+      <h3>
+        <button type="button" aria-controls={contentId} aria-expanded={open} onClick={() => {
+          if (pinned) setHovered(false)
+          setPinned(!pinned)
+        }}>
+          {title}
+          <span aria-hidden="true">{open ? '−' : '+'}</span>
+        </button>
+      </h3>
+      <div className="about-idea__description" id={contentId} aria-hidden={!open}>
+        <div><p>{body}</p></div>
+      </div>
+    </div>
+  </article>
+}
 
 export function AboutPage() {
-  const { t, lang } = useSite()
-  return (
-    <div className="about-stack">
-      <section className="slide page-deep company visible" id="about-company">
-        <div className="page-no">06 / ABOUT US · COMPANY</div>
-        <Reveal className="company-title">
-          <VerisciCluster lang={lang} kicker={t.companyKicker} line={t.companyLine} />
-        </Reveal>
-        <Reveal className="company-statement" delay={100}>
-          <ProductOrbit lang={lang} />
-        </Reveal>
-        <Reveal className="orb" delay={180}>
-          <i />
-        </Reveal>
-      </section>
+  const { lang } = useSite()
+  const copy = aboutCopy[lang]
 
-      <section className="slide page-deep about visible" id="about-team">
-        <div className="page-no">07 / ABOUT US · TEAM</div>
-        <div className="page-hero-row">
-          <Reveal className="about-inner">
-            <p className="eyebrow">{t.aboutKicker}</p>
-            <h1 className="headline-oneline">{t.aboutTitle}</h1>
-            <p className="page-lead">{t.aboutBody}</p>
-            <div className="principles">
-              {t.principles.map((p) => (
-                <span key={p}>{p}</span>
-              ))}
-            </div>
-          </Reveal>
-          <Reveal className="page-hero-visual" delay={80}>
-            <VisualSlot label="VISUAL / TEAM / LAB" ratio="square" />
-          </Reveal>
-        </div>
-
-        <Reveal className="about-team-block" delay={120}>
-          <h3>{t.aboutTeamTitle}</h3>
-          <p>{t.aboutTeamBody}</p>
-          <div className="focus-grid">
-            {t.aboutFocus.map(([title, body]) => (
-              <article key={title} className="deep-card">
-                <span className="deep-card-label">{title}</span>
-                <p>{body}</p>
-              </article>
-            ))}
+  return <div className="about-page">
+    <section className="about-chapter about-values" id="about-company" aria-labelledby="about-values-title">
+      <div className="about-container">
+        <div className="about-values__hero">
+          <div className="about-values__copy">
+            <p className="about-chapter__label">{copy.valuesLabel}</p>
+            <h1 id="about-values-title">{copy.valuesTitle.map((line, index) => <span key={line}>{line}{index === 0 ? ' ' : ''}</span>)}</h1>
+            <p className="about-chapter__lead">{copy.valuesLead}</p>
           </div>
-        </Reveal>
-
-        <TeamSection />
-
-        <Reveal className="about-cta-block" delay={160}>
-          <p className="eyebrow">{t.ctaPilot}</p>
-          <p className="about-cta-lead">
-            {t.promiseBody}
-          </p>
-          <PageCta
-            primaryLabel={t.ctaPilot}
-            showDownload
-            secondary={{ to: '/partnership', label: t.ctaSeePartner }}
-            tertiary={{ to: '/product', label: t.ctaSeeProduct }}
-          />
-        </Reveal>
-      </section>
-
-      <footer className="slide final-slide visible" id="promise">
-        <Reveal>
-          <p className="eyebrow">{t.promise}</p>
-          <h1 className="headline-oneline">{t.footer}</h1>
-          <p className="promise-body">{t.promiseBody}</p>
-          <PageCta
-            className="final-cta"
-            primaryLabel={t.ctaTalk}
-            secondary={{ to: '/partnership', label: t.ctaSeePartner }}
-          />
-          <Logo />
-        </Reveal>
-        <div className="footer-line">
-          <span>{t.footerTag}</span>
-          <span>{t.copyright}</span>
+          <img className="about-values__photo" src={microscopePhoto} alt={copy.heroPhotoAlt} width={1400} height={933} fetchPriority="high" />
         </div>
-      </footer>
-    </div>
-  )
+        <div className="about-values__list">
+          {copy.values.map(([title, body], index) => <Reveal key={index} as="article" className="about-value" delay={index * 60}>
+            <p className="about-value__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+            <h2>{title}</h2>
+            <p>{body}</p>
+          </Reveal>)}
+        </div>
+      </div>
+    </section>
+
+    <section className="about-chapter about-mission" id="about-mission" aria-labelledby="about-mission-title">
+      <div className="about-container">
+        <p className="about-chapter__label">{copy.missionLabel}</p>
+        <h2 id="about-mission-title" className="about-chapter__title">{copy.missionTitle}</h2>
+        <div className="about-mission__panels">
+          <AboutIdea title={copy.mission[0]} body={copy.mission[1]} image={missionPhoto} />
+          <AboutIdea title={copy.vision[0]} body={copy.vision[1]} image={visionPhoto} />
+        </div>
+      </div>
+    </section>
+
+    <TeamSection copy={copy} lang={lang} />
+  </div>
 }

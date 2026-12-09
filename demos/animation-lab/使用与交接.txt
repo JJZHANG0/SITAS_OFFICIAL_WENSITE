@@ -1,0 +1,60 @@
+SITAS Animation Lab
+Three standalone WebGL experiments for visual review
+
+启动
+  在 SITAS Web 目录运行 npm ci，再执行：
+    npm run dev -- --host 127.0.0.1 --port 5182
+  打开浏览器：
+    http://127.0.0.1:5182/demos/animation-lab/?demo=a
+    http://127.0.0.1:5182/demos/animation-lab/?demo=b
+    http://127.0.0.1:5182/demos/animation-lab/?demo=c
+  URL 参数 progress=0.7 可直接打开 70% 位置。滚动、进度滑块和 Play 共用同一个 progress。
+  npm run lab:check 检查类型，npm run lab:build 单独构建实验室到 dist/lab。
+  npm run dev 同时提供正式产品路由，便于从 Demo C 测试 /product/pro。
+  正式网站构建使用原 Vite 入口，实验室入口没有加入正式路由。
+
+素材与可复现数据
+  assets/basic-assembly.glb   Asset Master 的 sitas_basic_assembly，保留四条现有机械动画。
+  assets/basic-white.glb      Asset Master 的 sitas_basic_complete。
+  assets/basic-black.glb      Asset Master 的独立黑色整机导出。
+  assets/pro-ivory.glb        Asset Master 的 Pro-A，米白主体和石墨黑顶。
+  assets/pro-graphite.glb     Asset Master 的 Pro-B，石墨黑主体和米白顶。
+  模型文件均按原字节复制。三段共用 glTF Y-up、米制数据和同一个展示缩放。
+  浅深主题沿用 SITAS 的 SiteContext 和字体。主题与 B 的产品材质独立。
+  Blender 脚本 blender/prepare.py 从本地 GLB 重新生成 1,792 对轮廓／表面点以及
+  211 个可逆的真实壳体碎片。固定种子为 230517。运行命令：
+    /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P demos/animation-lab/blender/prepare.py
+  surface-targets.json 记录 A 的七组部件及实际 Assemble_Optimized 首帧。
+  fragments.json 记录 B 的每片原位、旋转轴、悬浮、回归坐标和分批顺序。
+  fragments.bin.gz 记录 Blender 裁切与浅挤出的真实碎片几何，运行时解压后按材质合批绘制。
+
+已完成
+  A. 以网站技术字符、二进制、坐标和轮廓线为起点，沿可见轨迹分流，经过真实轮廓、
+     表面点云、半透明结构与局部成型，最终停在 Assemble_Optimized 的爆炸姿态。
+     网页加载时会将七组样本对应的坐标与实际组装剪辑首帧核对。
+  B. 实体白机切换到同表面的真实浅厚度碎片。分批脱离、变色和回拼后由完整黑色 GLB
+     接管。移动碎片的数量可调整，静止碎片仍保留该部分壳体几何。
+  C. 完整黑色 Basic 保持、左移。数据线向右延伸，两款原 Pro 由右侧依次进入。
+     双机镜头展示机身、原屏幕、快门、镜筒和安装环。独立的转接附件从这个镜头隐藏。
+     文案链接通向正式 /product/pro。
+  调试支持原生滚动、反向定位、进度滑块、Play / Pause、Reset、阶段和渲染指标。
+  低、中、高三档调整渲染像素比。密度滑块分别调整 A 的数据量、B 的移动碎片量和 C 的流线量。
+
+待确认与下一阶段
+  选用的最新可运行装配模型含七组已确认 CAD 几何，OLED 基板和摄像头包含在其中。
+  主控 PCB、安全芯片和独立传感器在目前交付目录中没有可核验的独立产品网格。
+  没有把验证夹具或无几何的占位当作零件。取得独立素材及实际装配定位后，可增加分流目标。
+  Pro 源模型沿用前阶段按产品照片重建的外观，背面及真实接口的工程依据待补。
+  三段当前供独立审片。A 的场景使用适应爆炸范围的取景；统一时间轴阶段可在机械组装时
+  从这一取景收回到 B 的装配取景。B 的结尾和 C 的开头共用黑色模型、机位和布光。
+  正式六阶段时间轴及机械组装串接留待视觉确认后的下一阶段。
+
+浏览器验证及审片文件
+  review/keyframes 有 23 张截图，包含阶段帧、浅色主题和手机视口。
+  review/recordings 有 A、B、C 的完整浏览器回放，均为 H.264 MP4。
+  review/performance.json 记录 Chrome / Apple M5 Pro / 1440 × 900 的实际回放采样。
+  三段采样中位数均为 60 FPS。B 的最高绘制量为 64,944 个三角面。
+  另核对了 390 × 844 视口、原 Introduce 开屏、Pro 深链接和反向还原。
+  TypeScript、独立实验室构建和原站构建通过。实验室的 Three.js 包有体积提示。
+  原始 GLB 的部分金属网格缺少 UV 和切线。实验室仅为这些网格关闭会产生高光断层的各向异性，
+  保留模型文件、几何、材质基色、金属度和粗糙度。

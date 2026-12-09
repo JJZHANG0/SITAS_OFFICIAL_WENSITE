@@ -1,16 +1,16 @@
+import { contactEmail } from '../lib/contact'
+
 export type Lang = 'en' | 'zh'
 
 export type ProductDetailCopy = {
-  pageNo: string
   kicker: string
   title: string
   lead: string
-  heroVisual: string
+  heroAlt: string
   specsTitle: string
   specs: [string, string][]
   howTitle: string
   howSteps: [string, string][]
-  howVisual: string
   forTitle: string
   forItems: [string, string][]
   ctaLead: string
@@ -19,11 +19,10 @@ export type ProductDetailCopy = {
 export type Copy = {
   nav: [string, string, string, string, string]
   navHome: [string, string, string, string, string, string]
-  navVerify: string
+  navTry: string
+  navOverview: string
   navBasic: string
   navPro: string
-  descBasic: string
-  descPro: string
   descProduct: string
   navHighlights: string
   teamKicker: string
@@ -41,21 +40,9 @@ export type Copy = {
   heroB: string
   discover: string
   enter: string
-  introKicker: string
-  introTitle: string
-  introLead: string
-  introBody: string
-  introProblemTitle: string
-  introProblemBody: string
-  introSolutionTitle: string
-  introSolutionBody: string
-  introPillarsTitle: string
-  introPillars: [[string, string, string], [string, string, string], [string, string, string]]
-  introPoints: [string, string, string]
   productKicker: string
   productTitle: string
   productLead: string
-  productFlowTitle: string
   productFlow: [[string, string], [string, string], [string, string]]
   productHwTitle: string
   productHwBody: string
@@ -75,6 +62,7 @@ export type Copy = {
   continuity: string
   caseMetricLabel: string
   caseMetricValue: string
+  caseMapCaption: string
   caseLocalizeTitle: string
   caseLocalizeBody: string
   caseVerifyTitle: string
@@ -126,7 +114,6 @@ export type Copy = {
   ctaLearnApp: string
   ctaDownloadMac: string
   ctaDownloadWin: string
-  modulesKicker: string
   moduleBasic: {
     kicker: string
     title: string
@@ -142,11 +129,9 @@ export type Copy = {
     visual: string
   }
   moduleApp: {
-    kicker: string
     title: string
     body: string
     meta: string
-    visual: string
   }
   verifyKicker: string
   verifyTitle: string
@@ -238,110 +223,47 @@ export const copy: Record<Lang, Copy> = {
     heroB: 'Proven beyond the frame.',
     discover: 'Discover SITAS',
     enter: 'Enter',
-
-    introKicker: 'What is SITAS',
-    introTitle: 'Evidence with its own proof.',
-    introLead:
-      'SITAS is Verisci’s integrity stack for biomedical imaging — hardware at the eyepiece, software for attestation and offline verify.',
-    introBody:
-      'At the moment of capture, SITAS seals a detached cryptographic manifest. The original file is never rewritten. Later, anyone with the image and the manifest can prove who signed, when, and whether every byte still matches.',
-    introProblemTitle: 'The problem',
-    introProblemBody:
-      'Image integrity failures — duplication, splicing, selective enhancement — undermine trust from bench to publication. Screenshots and metadata alone cannot prove that a file is the capture-time original.',
-    introSolutionTitle: 'The solution',
-    introSolutionBody:
-      'Detached attestation: SHA-256 content hashing, ECDSA P-256 signatures, optional RFC 3161 trusted timestamps, and 32×32 block fingerprints for tamper localization — all outside the pixel payload.',
-    introPillarsTitle: 'Three pillars',
-    introPillars: [
-      [
-        'Integrity',
-        'SHA-256',
-        'Bit-for-bit content digest bound at acquisition. Any edit flips the hash; the original stays untouched.',
-      ],
-      [
-        'Authenticity',
-        'ECDSA P-256',
-        'Device- or lab-scoped signatures over the manifest. Verify signer identity without trusting the file itself.',
-      ],
-      [
-        'Provenance',
-        'TSA · blocks',
-        'RFC 3161 timestamps plus block fingerprints localize forgeries when the global hash fails.',
-      ],
-    ],
-    introPoints: [
-      'Capture-time attestation',
-      'Detached cryptographic proof',
-      'Tamper localization when hashes fail',
-    ],
-
     productKicker: 'Product system',
     productTitle: 'Integrity starts at the instrument.',
     productLead:
-      'SITAS pairs an encrypted eyepiece path with software that attests, verifies, and supports ALCOA+ Original workflows — without embedding watermarks in science.',
-    productFlowTitle: 'Capture → Attest → Verify',
+      'Image reuse, splicing, and selective enhancement can be difficult to assess from screenshots or ordinary metadata. SITAS pairs microscope eyepiece hardware with software that preserves the original file and carries its integrity record from capture to publication.',
     productFlow: [
-      [
-        'Capture',
-        'Optical acquisition through the SITAS path. Pixels remain the scientific record; no overlay is baked into the image.',
-      ],
-      [
-        'Attest',
-        'A detached manifest binds SHA-256, signer identity, capture context, and optional TSA time — stored beside the file.',
-      ],
-      [
-        'Verify',
-        'Offline or networked verify: recompute hash, check ECDSA, inspect block fingerprints, and export an audit trail.',
-      ],
+      ['Capture', 'Acquire the image through the microscope eyepiece and create a record at the point of capture.'],
+      ['Attest', 'Save the signed manifest alongside the untouched image as a separate file.'],
+      ['Verify', 'Compare the submitted file with its reference and flag mismatches for review.'],
     ],
     productHwTitle: 'Hardware path',
-    productHwBody:
-      'Eyepiece-class capture hardware designed for microscope partners. Secure element roadmap for hardware-bound keys (PKCS#11 / secure element) so signing keys never leave the device.',
+    productHwBody: 'Eyepiece-mounted capture hardware designed to fit microscope workflows.',
     productSwTitle: 'Software path',
     productSwBody:
-      'Manifest writer, offline verifier, and forensics viewer. Works with image + .sitas manifest pairs — no cloud dependency required for core verify.',
+      'The Companion pairs the original image with its .sitas.json manifest. On the web, the workspace compares the file hash locally and displays reported signature and time fields.',
     productAlcoaTitle: 'ALCOA+ Original',
     productAlcoaBody:
-      'Aligned with Attributable, Legible, Contemporaneous, Original, Accurate — and Complete, Consistent, Enduring, Available. Capture-time attestation supports “Original” without mutating pixels.',
+      'Keeping the captured file intact supports the Original principle. Preserve the file and its separate record together for later review.',
     productSecureTitle: 'Secure element path',
     productSecureBody:
-      'Today: software-hosted P-256 keys with lab policy. Next: hardware-bound signing so provenance is inseparable from the instrument that saw the sample.',
+      'Capture software uses software-managed keys. Hardware-bound keys and secure-element integration are on the roadmap.',
     features: [
-      [
-        'Attest',
-        'At acquisition, SITAS binds SHA-256 integrity and an ECDSA P-256 signature into a detached manifest — the original image stays untouched.',
-      ],
-      [
-        'Localize',
-        '32×32 block fingerprints reveal whether a change is a global linear adjust or a local forgery — and where it sits.',
-      ],
-      [
-        'Verify',
-        'Offline verify with image + manifest: trusted time via RFC 3161 TSA, hash-linked audit trail, path to hardware-bound keys.',
-      ],
+      ['Attest', 'The detached manifest records the SHA-256 content hash, ECDSA P-256 signature, and capture context. RFC 3161 trusted timestamps are optional.'],
+      ['Localize', 'With corresponding block fingerprints, an integrity mismatch can be narrowed to regions for review.'],
+      ['Verify', 'Recompute the file hash offline and compare it with the supplied manifest. Confirming a signer requires a trusted public key. Detached signatures and timestamp tokens require separate verification.'],
     ],
-
     caseKicker: 'Evidence, examined',
-    caseTitle: 'Every edit leaves a trace.',
-    caseLead:
-      'When a global hash fails, SITAS does not stop at “invalid.” Block fingerprints surface continuity loss and localize suspect regions for human review.',
-    original: 'ORIGINAL / HASH MATCH',
-    altered: 'ALTERED / INTEGRITY FLAGGED',
-    result: 'Local tampering localized',
-    continuity: 'Block fingerprint · suspect regions marked',
-    caseMetricLabel: 'Continuity score',
-    caseMetricValue: '62%',
-    caseLocalizeTitle: 'Localization, not just rejection',
+    caseTitle: 'From mismatch to review.',
+    caseLead: 'Compare two versions of a demo image and see how block fingerprints help direct an integrity review.',
+    original: 'REFERENCE SAMPLE / MATCH',
+    altered: 'EDITED SAMPLE / MISMATCH',
+    result: 'Edited regions flagged',
+    continuity: 'Demo sample · block comparison',
+    caseMetricLabel: 'Fingerprint block',
+    caseMetricValue: '32×32 px',
+    caseMapCaption: 'Differing blocks in this sample',
+    caseLocalizeTitle: 'Read the difference map',
     caseLocalizeBody:
-      'Global SHA-256 tells you something changed. 32×32 statistical fingerprints estimate which blocks diverge — distinguishing a uniform brightness shift from a pasted colony or erased feature.',
-    caseVerifyTitle: 'Verify UX',
-    caseVerifySteps: [
-      'Load image + detached manifest',
-      'Recompute hash · verify ECDSA · check TSA if present',
-      'If mismatch: render continuity map and export findings',
-    ],
+      'With the corresponding block fingerprints, highlights show where the image differs from its reference. File changes, re-encoding, and pairing the wrong reference can all produce a mismatch.',
+    caseVerifyTitle: 'Review the result',
+    caseVerifySteps: ['Load a demo sample in Try SITAS and check the result.', 'Use the difference map to guide a review of the original records.', 'A match confirms consistency with the reference. Scientific findings and questions of misconduct require independent review.'],
     caseStudiesLabel: 'Case Studies',
-
     partnerKicker: 'Stronger science, together',
     partnerTitle: 'Built for the research ecosystem.',
     partnerLead:
@@ -364,8 +286,7 @@ export const copy: Record<Lang, Copy> = {
       ],
     ],
     contact: 'Start a conversation',
-    contactHint: 'partnerships@sitas.bio',
-
+    contactHint: contactEmail,
     planKicker: 'A clearer future for research',
     planTitle: 'From lens to trusted standard.',
     planLead:
@@ -393,7 +314,6 @@ export const copy: Record<Lang, Copy> = {
         'Cross-lab verify · OEM integrations',
       ],
     ],
-
     companyKicker: 'Our company',
     companyLine: 'Scientific integrity, built with technology.',
     companyLead: 'We build trust for the evidence that moves science forward.',
@@ -417,7 +337,7 @@ export const copy: Record<Lang, Copy> = {
     footer: 'Proof Behind Every Pixel.',
     scroll: 'Scroll to explore',
     principles: ['Integrity', 'Precision', 'Transparency'],
-    footerTag: 'Integrity / Precision / A better tomorrow',
+    footerTag: 'Integrity / Precision / Transparency',
     copyright: '© 2026 Verisci. All rights reserved.',
     ctaPrimary: 'Talk to us',
     ctaTalk: 'Talk to us',
@@ -427,12 +347,11 @@ export const copy: Record<Lang, Copy> = {
     ctaSeeVerify: 'See Verify',
     ctaSeeDev: 'Development Plan',
     ctaSeePartner: 'Partnership',
-    ctaSeeIntroduce: 'What is SITAS',
-    navVerify: 'Image Verify',
+    ctaSeeIntroduce: 'Explore SITAS Overview',
+    navTry: 'Try SITAS',
+    navOverview: 'SITAS Overview',
     navBasic: 'SITAS BASIC',
     navPro: 'SITAS PRO',
-    descBasic: 'Entry encrypted eyepiece',
-    descPro: 'Higher-tier capture + TSA',
     descProduct: 'What makes SITAS different',
     navHighlights: 'Key Highlights',
     teamKicker: 'Team',
@@ -445,7 +364,6 @@ export const copy: Record<Lang, Copy> = {
     ctaLearnApp: 'Explore Companion',
     ctaDownloadMac: 'Download for Mac',
     ctaDownloadWin: 'Download for Windows',
-    modulesKicker: 'Product lineup',
     moduleBasic: {
       kicker: '01 / Hardware',
       title: 'SITAS BASIC',
@@ -461,11 +379,9 @@ export const copy: Record<Lang, Copy> = {
       visual: 'VISUAL / SITAS PRO',
     },
     moduleApp: {
-      kicker: '03 / Software',
       title: 'Companion App',
       body: 'Desktop attestation and offline verification. Load image + .sitas manifest, recompute hash, inspect signatures and block fingerprints, export an audit trail.',
       meta: 'Attest · Verify · Continuity map · Certificate export',
-      visual: 'VISUAL / COMPANION APP',
     },
     verifyKicker: 'Attestation check',
     verifyTitle: 'Image verification.',
@@ -507,11 +423,13 @@ export const copy: Record<Lang, Copy> = {
     verifyCertFooter: 'Generated client-side by sitas.tech · Preview verification · © Verisci',
     verifyCardImage: '01 / Image',
     verifyCardManifest: '02 / Manifest · optional',
-    verifyExplainer: 'The manifest is the detached, signed evidence written at capture. Without it we can compute the image fingerprint, but cannot confirm SITAS attestation.',
+    verifyExplainer:
+      'The manifest is the detached, signed evidence written at capture. Without it we can compute the image fingerprint, but cannot confirm SITAS attestation.',
     verifyTrySample: 'Try a sample',
     verifyLoadingSample: 'Loading sample…',
     verifyStatusTampered: 'Tampered · hash mismatch',
-    verifyMsgTampered: 'The manifest’s content hash does not match this file. The image was changed after attestation — or the wrong manifest was paired.',
+    verifyMsgTampered:
+      'The manifest’s content hash does not match this file. The image was changed after attestation — or the wrong manifest was paired.',
     verifyDownloadPdf: 'Download certificate (PDF)',
     verifyGeneratingPdf: 'Generating PDF…',
     verifyDimensionsLabel: 'Dimensions',
@@ -521,11 +439,14 @@ export const copy: Record<Lang, Copy> = {
     verifyMatchNo: 'No match',
     verifyReplace: 'Replace',
     verifyResultTitle: 'Verification result',
-    verifyNoManifestNote: 'No manifest provided — fingerprint only.',
+    verifyNoManifestNote: 'File fingerprint only. Usable verification evidence is required for a comparison.',
     verifyStatusUnreadable: 'Unreadable · lossy or undecodable',
-    verifyMsgUnreadable: 'This file is lossy (e.g. JPEG) or could not be decoded in the browser, so an embedded mark cannot survive or be read. Provide the lossless original, or the original plus its detached manifest.',
-    verifyMsgLsbAttested: 'A validly signed SITAS embedded mark was found, and the image content matches the hash recorded in it at capture.',
-    verifyMsgLsbTampered: 'A SITAS embedded mark was found, but the image content no longer matches it. The highlighted blocks differ from the attested state.',
+    verifyMsgUnreadable:
+      'This file is lossy (e.g. JPEG) or could not be decoded in the browser, so an embedded mark cannot survive or be read. Provide the lossless original, or the original plus its detached manifest.',
+    verifyMsgLsbAttested:
+      'A validly signed SITAS embedded mark was found, and the image content matches the hash recorded in it at capture.',
+    verifyMsgLsbTampered:
+      'A SITAS embedded mark was found, but the image content no longer matches it. The highlighted blocks differ from the attested state.',
     verifyMethodLabel: 'Method',
     verifyMethodLsb: 'Embedded LSB mark · spec preview v0',
     verifyMethodManifest: 'Detached manifest · SHA-256',
@@ -535,19 +456,19 @@ export const copy: Record<Lang, Copy> = {
     verifySigInvalid: 'Invalid signature',
     verifyBadBlocksLabel: 'Changed blocks',
     verifyTamperMapLabel: 'Tamper map · 32×32 px blocks',
-    verifyLsbPreview: 'Spec preview v0 — embedded marks are not yet written by the SITAS App, which uses detached manifests and never modifies the original.',
+    verifyLsbPreview:
+      'Spec preview v0 — embedded marks are not yet written by the SITAS App, which uses detached manifests and never modifies the original.',
     verifySampleLsb: 'Marked sample',
     verifySampleTampered: 'Tampered sample',
     verifySampleManifest: 'Manifest sample',
     verifyDownloadReport: 'Download verification report (PDF)',
     verifyNoMark: 'No SITAS mark found',
     detailBasic: {
-      pageNo: '02 / SITAS BASIC',
       kicker: 'Entry hardware',
       title: 'SITAS BASIC',
       lead:
         'The entry encrypted eyepiece path. Capture-time detached attestation — SHA-256 integrity and ECDSA P-256 signatures — without rewriting a single scientific pixel.',
-      heroVisual: 'VISUAL / SITAS BASIC · DEVICE',
+      heroAlt: 'White SITAS Basic resting beside a microscope on a lab bench',
       specsTitle: 'Key specs',
       specs: [
         ['Integrity', 'SHA-256 content digest at capture'],
@@ -572,7 +493,6 @@ export const copy: Record<Lang, Copy> = {
           'Later, recompute the hash and check the signature offline — image + manifest is enough.',
         ],
       ],
-      howVisual: 'VISUAL / BASIC · CAPTURE → ATTEST → VERIFY',
       forTitle: 'Who it is for',
       forItems: [
         ['Research labs', 'Establish capture-time provenance without rewriting acquisition stacks.'],
@@ -582,12 +502,11 @@ export const copy: Record<Lang, Copy> = {
       ctaLead: 'Start with BASIC. Prove integrity at the lens — then grow into PRO when you need more.',
     },
     detailPro: {
-      pageNo: '02 / SITAS PRO',
       kicker: 'Higher-tier hardware',
       title: 'SITAS PRO',
       lead:
         'The higher-tier capture path for demanding labs. Same cryptographic model as BASIC, richer capture context, optional RFC 3161 trusted time, and a clear path to hardware-bound keys.',
-      heroVisual: 'VISUAL / SITAS PRO · DEVICE',
+      heroAlt: 'White SITAS Pro beside a microscope, with a gloved hand holding the mounting ring',
       specsTitle: 'Key specs',
       specs: [
         ['Integrity', 'SHA-256 content digest at capture'],
@@ -612,7 +531,6 @@ export const copy: Record<Lang, Copy> = {
           'Offline verify; when the global hash fails, fingerprints help localize suspect regions.',
         ],
       ],
-      howVisual: 'VISUAL / PRO · ATTEST + LOCALIZE',
       forTitle: 'Who it is for',
       forItems: [
         ['Regulated & publication labs', 'ALCOA+ Original with audit-friendly capture-time proof.'],
@@ -636,94 +554,60 @@ export const copy: Record<Lang, Copy> = {
     heroB: '证据在帧外成立。',
     discover: '走近 SITAS',
     enter: '进入',
-
-    introKicker: '认识 SITAS',
-    introTitle: '让科研图像自证可信。',
-    introLead:
-      'SITAS 是 Verisci 面向生物医学成像的完整性方案——目镜端硬件，存证与离线核验软件。',
-    introBody:
-      '采集瞬间，SITAS 生成分离的加密存证清单。原始文件一个字节都不改动。之后任何人只需图像与清单，即可证明谁签发、何时签发，以及是否仍逐字节一致。',
-    introProblemTitle: '问题',
-    introProblemBody:
-      '图像完整性问题——重复、拼接、选择性增强——从实验台到发表不断侵蚀信任。截图与元数据本身都无法证明文件仍是采集时的原件。',
-    introSolutionTitle: '方案',
-    introSolutionBody:
-      '分离式存证：SHA-256 内容哈希、ECDSA P-256 签名、可选 RFC 3161 可信时间戳，以及用于篡改定位的 32×32 分块指纹——全部独立于像素载荷。',
-    introPillarsTitle: '三大支柱',
-    introPillars: [
-      [
-        '完整性',
-        'SHA-256',
-        '采集时绑定的逐字节内容摘要。任何改动都会改变哈希；原图保持不变。',
-      ],
-      [
-        '真实性',
-        'ECDSA P-256',
-        '设备或实验室范围的清单签名。无需信任文件本身即可核验签发者。',
-      ],
-      [
-        '溯源',
-        'TSA · 分块',
-        'RFC 3161 时间戳与分块指纹，在全局哈希失配时定位伪造区域。',
-      ],
-    ],
-    introPoints: ['采集瞬间完成存证', '分离式密码学证明', '哈希失配时定位篡改区域'],
-
     productKicker: '产品体系',
     productTitle: '可信证据，从仪器端开始。',
-    productLead:
-      'SITAS 将加密目镜路径与存证、核验、ALCOA+ Original 软件结合——不为“证明”而改写科学像素。',
-    productFlowTitle: '采集 → 存证 → 核验',
+    productLead: '仅凭截图或普通元数据，很难判断科研图像是否经历重复使用、拼接或选择性增强。SITAS 将显微镜目镜端硬件与存证软件结合，保留原始图像文件，并让完整性记录从采集延续到学术发表。',
     productFlow: [
-      ['采集', '经 SITAS 光路采集。像素仍是科学记录；不向图像内嵌水印。'],
-      ['存证', '分离清单绑定 SHA-256、签发者、采集上下文与可选 TSA 时间——与文件并列存放。'],
-      ['核验', '离线或联网核验：重算哈希、检查 ECDSA、查看分块指纹，并导出审计轨迹。'],
+      ['采集', '通过显微镜目镜采集图像，在采集时建立记录。'],
+      ['存证', '将签名清单作为独立文件，与原始图像一同保存。'],
+      ['核验', '将提交的图像与参考记录比对，并标记失配情况以供复核。'],
     ],
     productHwTitle: '硬件路径',
     productHwBody:
-      '面向显微镜伙伴的目镜级采集硬件。安全元件路线图支持硬件绑定密钥（PKCS#11 / 安全元件），签名密钥不离设备。',
+      '安装在显微镜目镜端的采集硬件，可融入现有显微成像流程。',
     productSwTitle: '软件路径',
     productSwBody:
-      '清单写入、离线核验与取证视图。图像 + .sitas 清单即可工作——核心核验不依赖云端。',
+      'Companion 将原始图像与 .sitas.json 清单配对。网页工作台在本地比对文件哈希，并读取清单所载的签名和时间字段。',
     productAlcoaTitle: 'ALCOA+ Original',
     productAlcoaBody:
-      '对齐可归属、可读、同步、原始、准确，以及完整、一致、持久、可用。采集时存证支持“Original”，且不改动像素。',
+      '保留原始采集文件有助于落实原始性原则。原文件与分离记录可一同留存，供后续复核。',
     productSecureTitle: '安全元件路径',
     productSecureBody:
-      '当前：实验室策略下的软件托管 P-256 密钥。下一步：硬件绑定签名，使溯源与“看见样本”的仪器不可分割。',
+      '采集软件目前使用软件管理的密钥。硬件绑定密钥及安全元件集成属于后续研发计划。',
     features: [
       [
         '存证',
-        '采集瞬间，SITAS 将 SHA-256 完整性与 ECDSA P-256 签名写入分离清单——原图保持 bit-for-bit 不变。',
+        '分离清单记录 SHA-256 内容哈希、ECDSA P-256 签名与采集信息。RFC 3161 可信时间戳是可选项。',
       ],
       [
         '定位',
-        '32×32 分块统计指纹区分全局线性调整与局部涂改，并标出嫌疑区域。',
+        '具备对应的分块指纹时，可在完整性失配后定位差异区域，辅助后续复核。',
       ],
       [
         '核验',
-        '仅需图像与清单即可离线验证：RFC 3161 可信时间、哈希链审计轨迹，并通向硬件绑定密钥。',
+        '离线重算文件哈希，并与所提供的清单比对。确认签名者需要可信公钥，分离签名和时间戳令牌需另行核验。',
       ],
     ],
 
     caseKicker: '证据核验',
-    caseTitle: '每一次改动，都会留下痕迹。',
+    caseTitle: '从发现差异到人工复核。',
     caseLead:
-      '当全局哈希失败，SITAS 不止于“无效”。分块指纹呈现连续性损失，并标出供人工复核的嫌疑区域。',
-    original: '原始图像 / 哈希一致',
-    altered: '疑似修改 / 完整性预警',
-    result: '已定位局部篡改',
-    continuity: '分块指纹 · 嫌疑区域已标记',
-    caseMetricLabel: '连续性得分',
-    caseMetricValue: '62%',
-    caseLocalizeTitle: '定位，而不只是拒绝',
+      '对比同一演示图像的两个版本，了解分块指纹如何辅助图像完整性复核。',
+    original: '参考样本 / 一致',
+    altered: '修改样本 / 失配',
+    result: '已标出有差异的区域',
+    continuity: '演示样本 · 分块比对',
+    caseMetricLabel: '指纹分块尺寸',
+    caseMetricValue: '32×32 像素',
+    caseMapCaption: '此样本的差异分块',
+    caseLocalizeTitle: '读懂差异图',
     caseLocalizeBody:
-      '全局 SHA-256 只说明“有变化”。32×32 统计指纹估计哪些分块偏离——区分均匀亮度调整与粘贴菌落或抹除特征。',
-    caseVerifyTitle: '核验体验',
+      '具备对应分块指纹时，高亮区域显示图像与参考记录的差异位置。编辑、重新编码或配错参考文件，都可能导致失配。',
+    caseVerifyTitle: '复核结果',
     caseVerifySteps: [
-      '加载图像与分离清单',
-      '重算哈希 · 核验 ECDSA · 如有则检查 TSA',
-      '若失配：渲染连续性图并导出结论',
+      '在试用 SITAS 中载入演示样本并核验。',
+      '通过差异图定位复核位置，再检查原始科研记录。',
+      '一致表示文件与所提供的参考记录匹配。科研结论与科研诚信问题须另行审查。',
     ],
     caseStudiesLabel: '案例研究',
 
@@ -749,7 +633,7 @@ export const copy: Record<Lang, Copy> = {
       ],
     ],
     contact: '洽谈合作',
-    contactHint: 'partnerships@sitas.bio',
+    contactHint: contactEmail,
 
     planKicker: '更清晰可信的科研未来',
     planTitle: '从目镜到可信标准。',
@@ -801,7 +685,7 @@ export const copy: Record<Lang, Copy> = {
     footer: '每一个像素，皆有证据。',
     scroll: '滑动探索',
     principles: ['诚信', '精准', '透明'],
-    footerTag: '诚信 / 精准 / 更可信的明天',
+    footerTag: '诚信 / 精准 / 透明',
     copyright: '© 2026 Verisci. 保留所有权利。',
     ctaPrimary: '联系我们',
     ctaTalk: '联系我们',
@@ -811,12 +695,11 @@ export const copy: Record<Lang, Copy> = {
     ctaSeeVerify: '查看核验',
     ctaSeeDev: '发展计划',
     ctaSeePartner: '合作伙伴',
-    ctaSeeIntroduce: '认识 SITAS',
-    navVerify: '图片查验',
+    ctaSeeIntroduce: '查看 SITAS 概览',
+    navTry: '试用 SITAS',
+    navOverview: 'SITAS 概览',
     navBasic: 'SITAS BASIC',
     navPro: 'SITAS PRO',
-    descBasic: '入门级加密目镜',
-    descPro: '进阶采集 · 可信时间',
     descProduct: 'SITAS 的核心优势',
     navHighlights: '核心亮点',
     teamKicker: '团队',
@@ -829,7 +712,6 @@ export const copy: Record<Lang, Copy> = {
     ctaLearnApp: '了解 Companion',
     ctaDownloadMac: '下载 Mac 版本',
     ctaDownloadWin: '下载 Windows 版本',
-    modulesKicker: '产品矩阵',
     moduleBasic: {
       kicker: '01 / 硬件',
       title: 'SITAS BASIC',
@@ -845,11 +727,9 @@ export const copy: Record<Lang, Copy> = {
       visual: 'VISUAL / SITAS PRO',
     },
     moduleApp: {
-      kicker: '03 / 软件',
       title: 'Companion App',
       body: '桌面端存证与离线核验。加载图像与 .sitas 清单，重算哈希、检查签名与分块指纹，并导出审计轨迹。',
       meta: '存证 · 核验 · 连续性图 · 证书导出',
-      visual: 'VISUAL / COMPANION APP',
     },
     verifyKicker: '存证查验',
     verifyTitle: '图片查验。',
@@ -905,7 +785,7 @@ export const copy: Record<Lang, Copy> = {
     verifyMatchNo: '不一致',
     verifyReplace: '更换',
     verifyResultTitle: '核验结果',
-    verifyNoManifestNote: '未提供清单——仅计算指纹。',
+    verifyNoManifestNote: '仅计算文件指纹。需要可用的验证凭证才能进行对照。',
     verifyStatusUnreadable: '无法读取 · 有损或无法解码',
     verifyMsgUnreadable: '该文件为有损格式（如 JPEG）或浏览器无法解码，嵌入标记无法保留或读取。请提供无损原图，或原图加分离式清单。',
     verifyMsgLsbAttested: '检测到签名有效的 SITAS 嵌入标记，且图像内容与其中记录的采集时哈希一致。',
@@ -926,12 +806,11 @@ export const copy: Record<Lang, Copy> = {
     verifyDownloadReport: '下载查验报告（PDF）',
     verifyNoMark: '未发现 SITAS 标记',
     detailBasic: {
-      pageNo: '02 / SITAS BASIC',
       kicker: '入门硬件',
       title: 'SITAS BASIC',
       lead:
         '入门级加密目镜路径。采集瞬间完成分离式存证——SHA-256 完整性与 ECDSA P-256 签名——不改动任何一个科学像素。',
-      heroVisual: 'VISUAL / SITAS BASIC · DEVICE',
+      heroAlt: '白色 SITAS Basic 放在显微镜旁的实验台上',
       specsTitle: '关键规格',
       specs: [
         ['完整性', '采集时 SHA-256 内容摘要'],
@@ -947,7 +826,6 @@ export const copy: Record<Lang, Copy> = {
         ['存证', '采集瞬间生成分离清单，绑定 SHA-256 与签发者。'],
         ['核验', '之后重算哈希并检查签名——图像 + 清单即可离线完成。'],
       ],
-      howVisual: 'VISUAL / BASIC · 采集 → 存证 → 核验',
       forTitle: '适用对象',
       forItems: [
         ['科研实验室', '在不重写采集软件栈的前提下建立采集时溯源。'],
@@ -957,12 +835,11 @@ export const copy: Record<Lang, Copy> = {
       ctaLead: '从 BASIC 开始，在镜头端证明完整性——需要更强能力时再升级到 PRO。',
     },
     detailPro: {
-      pageNo: '02 / SITAS PRO',
       kicker: '进阶硬件',
       title: 'SITAS PRO',
       lead:
         '面向高要求实验室的进阶采集路径。与 BASIC 同一套密码学模型，更丰富的采集上下文，可选 RFC 3161 可信时间，并通向硬件绑定密钥。',
-      heroVisual: 'VISUAL / SITAS PRO · DEVICE',
+      heroAlt: '白色 SITAS Pro 立在显微镜旁，一只戴手套的手拿着安装环',
       specsTitle: '关键规格',
       specs: [
         ['完整性', '采集时 SHA-256 内容摘要'],
@@ -978,7 +855,6 @@ export const copy: Record<Lang, Copy> = {
         ['存证', '分离清单含 SHA-256、ECDSA P-256、可选 TSA 与分块指纹。'],
         ['核验与定位', '离线核验；全局哈希失败时，指纹帮助定位嫌疑区域。'],
       ],
-      howVisual: 'VISUAL / PRO · 存证 + 定位',
       forTitle: '适用对象',
       forItems: [
         ['监管与发表实验室', '可审计的采集时证明，对齐 ALCOA+ Original。'],

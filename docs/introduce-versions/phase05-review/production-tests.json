@@ -1,0 +1,77 @@
+{
+  "browser": "158.0.8127.37",
+  "origin": "http://127.0.0.1:5187",
+  "tests": [
+    {
+      "title": "light opening, alert, matched transition, focus at progress zero",
+      "webgl": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "drawDpr": 1
+      },
+      "downloads": {
+        "basic-assembly": 1,
+        "surface-targets": 1,
+        "fragments": 1,
+        "fragments.bin": 1,
+        "pro-variants": 1
+      }
+    },
+    {
+      "title": "Immediate fast scroll, sticky canvas, and reversible fragment state"
+    },
+    {
+      "title": "Theme and language changes, Basic and Pro routes, Back and reload preserve the session"
+    },
+    {
+      "title": "Native wheel reverses to stage one; last stage releases into the original body"
+    },
+    {
+      "title": "Original Image Verify validates its signed manifest sample"
+    },
+    {
+      "title": "dark opening, alert, matched transition, focus at progress zero",
+      "webgl": {
+        "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+        "drawDpr": 1
+      },
+      "downloads": {
+        "basic-assembly": 1,
+        "surface-targets": 1,
+        "fragments": 1,
+        "fragments.bin": 1,
+        "pro-variants": 1
+      }
+    },
+    {
+      "title": "Touch Skip Intro, mobile scrubbing and tap target"
+    },
+    {
+      "title": "Reduced motion, unavailable WebGL, and failed GLB requests use the working four-product gallery"
+    },
+    {
+      "title": "Existing Home products bookmark opens the numbered cut directly"
+    }
+  ],
+  "performance": {
+    "desktop": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "samples": 311,
+      "medianFPS": 60,
+      "p95ms": 16.7,
+      "longFrames": 0
+    },
+    "mobile": {
+      "viewport": [
+        390,
+        844
+      ],
+      "samples": 312,
+      "medianFPS": 60,
+      "p95ms": 16.7,
+      "longFrames": 0
+    }
+  }
+}

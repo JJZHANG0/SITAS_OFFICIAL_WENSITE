@@ -1,15 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEventHandler } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { Logo } from './Logo'
+import { BrandArtwork } from './introduce-experience/OriginBrand'
 import { useSite } from '../context/SiteContext'
 import type { Lang, Theme } from '../context/SiteContext'
 
 const HOVER_OPEN_MS = 60
 const HOVER_CLOSE_MS = 180
+const INTRODUCE_PATH = '/introduce'
 
 export function Header() {
   const { t, lang, theme, setLang, setTheme } = useSite()
   const location = useLocation()
+  const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
   const [openDrop, setOpenDrop] = useState<string | null>(null)
   const [langOpen, setLangOpen] = useState(false)
@@ -52,6 +54,29 @@ export function Header() {
     featuresTimer.current = window.setTimeout(() => setOpenDrop(null), HOVER_CLOSE_MS)
   }
 
+  const toggleIntroduceMenu = () => {
+    if (featuresTimer.current) window.clearTimeout(featuresTimer.current)
+    setOpenDrop(current => current === 'introduce' ? null : 'introduce')
+  }
+
+  const selectOverview: MouseEventHandler<HTMLAnchorElement> = event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (featuresTimer.current) window.clearTimeout(featuresTimer.current)
+    setOpenDrop(null)
+    setMenuOpen(false)
+    setLangOpen(false)
+    setModeOpen(false)
+
+    if (location.pathname.replace(/\/$/, '') !== INTRODUCE_PATH) return
+
+    event.preventDefault()
+    if (location.pathname === INTRODUCE_PATH && (location.search || location.hash)) {
+      navigate(INTRODUCE_PATH, { replace: true })
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollTo({ top: 0, left: 0, behavior: reduce ? 'instant' : 'smooth' })
+  }
+
   const pickLang = (next: Lang) => {
     setLang(next)
     setLangOpen(false)
@@ -63,10 +88,14 @@ export function Header() {
 
   return (
     <header className="site-header site-header--split" ref={headerRef}>
-      <Logo />
+      <Link className="logo header-brand" to="/" aria-label={lang === 'zh' ? 'SITAS 首页' : 'SITAS home'}>
+        <BrandArtwork />
+      </Link>
       <button
         className="menu-button"
         aria-label="Toggle navigation"
+        aria-expanded={menuOpen}
+        aria-controls="site-main-nav site-utilities"
         onClick={() => setMenuOpen((v) => !v)}
         type="button"
       >
@@ -75,21 +104,24 @@ export function Header() {
       </button>
 
       <nav
+        id="site-main-nav"
         className={`main-nav main-nav--center${menuOpen ? ' open' : ''}`}
         aria-label="Main navigation"
       >
         <NavDrop
           id="introduce"
           label={t.nav[0]}
-          to="/introduce"
-          active={location.pathname === '/introduce' || location.pathname.startsWith('/product/')}
+          to={INTRODUCE_PATH}
+          expandOnClick={menuOpen}
+          active={location.pathname.replace(/\/$/, '') === INTRODUCE_PATH || location.pathname.startsWith('/product/')}
           open={openDrop === 'introduce'}
           onOpen={openMenu}
           onClose={closeMenu}
-          onToggle={(id) => setOpenDrop((v) => (v === id ? null : id))}
+          onToggle={toggleIntroduceMenu}
           items={[
-            { to: '/product/basic', label: t.navBasic, desc: t.descBasic },
-            { to: '/product/pro', label: t.navPro, desc: t.descPro },
+            { to: INTRODUCE_PATH, label: t.navOverview, onClick: selectOverview },
+            { to: '/product/basic', label: t.navBasic },
+            { to: '/product/pro', label: t.navPro },
           ]}
         />
         <NavDrop
@@ -111,12 +143,12 @@ export function Header() {
         <NavLink to="/partnership" className={({ isActive }) => (isActive ? 'active' : '')}>
           {t.nav[2]}
         </NavLink>
-        <NavLink to="/verify" className={({ isActive }) => (isActive ? 'active' : '')}>
-          {t.navVerify}
+        <NavLink to="/try-sitas" className="nav-try" onClick={() => setMenuOpen(false)}>
+          {t.navTry}
         </NavLink>
       </nav>
 
-      <div className={`utilities utilities--end${menuOpen ? ' open' : ''}`}>
+      <div id="site-utilities" className={`utilities utilities--end${menuOpen ? ' open' : ''}`}>
         <div className="utility">
           <button
             type="button"
@@ -128,10 +160,10 @@ export function Header() {
             {t.language}
           </button>
           <div className={`utility-menu${langOpen ? ' show' : ''}`}>
-            <button type="button" onClick={() => pickLang('en')}>
+            <button type="button" aria-pressed={lang === 'en'} onClick={() => pickLang('en')}>
               English{lang === 'en' ? ' ·' : ''}
             </button>
-            <button type="button" onClick={() => pickLang('zh')}>
+            <button type="button" aria-pressed={lang === 'zh'} onClick={() => pickLang('zh')}>
               中文{lang === 'zh' ? ' ·' : ''}
             </button>
           </div>
@@ -147,11 +179,11 @@ export function Header() {
             {t.mode}
           </button>
           <div className={`utility-menu${modeOpen ? ' show' : ''}`}>
-            <button type="button" onClick={() => pickTheme('light')}>
+            <button type="button" aria-pressed={theme === 'light'} onClick={() => pickTheme('light')}>
               {t.light}
               {theme === 'light' ? ' ·' : ''}
             </button>
-            <button type="button" onClick={() => pickTheme('dark')}>
+            <button type="button" aria-pressed={theme === 'dark'} onClick={() => pickTheme('dark')}>
               {t.dark}
               {theme === 'dark' ? ' ·' : ''}
             </button>
@@ -162,14 +194,15 @@ export function Header() {
   )
 }
 
-type DropItem = { to: string; label: string; desc: string }
+type DropItem = { to: string; label: string; desc?: string; onClick?: MouseEventHandler<HTMLAnchorElement> }
 
 function NavDrop({
-  id, label, to, active, open, items, onOpen, onClose, onToggle,
+  id, label, to, expandOnClick = false, active, open, items, onOpen, onClose, onToggle,
 }: {
   id: string
   label: string
   to?: string
+  expandOnClick?: boolean
   active: boolean
   open: boolean
   items: DropItem[]
@@ -178,12 +211,16 @@ function NavDrop({
   onToggle: (id: string) => void
 }) {
   const navigate = useNavigate()
+  const needsTap = () => Boolean(to) && (expandOnClick || window.matchMedia('(hover: none)').matches)
+  const openOnHoverOrFocus = () => {
+    if (!needsTap()) onOpen(id)
+  }
   return (
     <div
       className="nav-drop"
-      onMouseEnter={() => onOpen(id)}
+      onMouseEnter={openOnHoverOrFocus}
       onMouseLeave={onClose}
-      onFocus={() => onOpen(id)}
+      onFocus={openOnHoverOrFocus}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) onClose()
       }}
@@ -193,15 +230,15 @@ function NavDrop({
         className={active ? 'active' : ''}
         aria-expanded={open}
         aria-haspopup="true"
-        onClick={() => (to ? navigate(to) : onToggle(id))}
+        onClick={() => (to && !needsTap() ? navigate(to) : onToggle(id))}
       >
         {label} <span aria-hidden="true">+</span>
       </button>
       <div className={`drop-menu drop-menu--features${open ? ' show' : ''}`}>
         {items.map((it) => (
-          <Link key={it.to} to={it.to}>
+          <Link key={it.to} to={it.to} onClick={it.onClick}>
             {it.label}
-            <small>{it.desc}</small>
+            {it.desc && <small>{it.desc}</small>}
           </Link>
         ))}
       </div>

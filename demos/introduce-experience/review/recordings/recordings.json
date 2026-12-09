@@ -1,0 +1,14 @@
+{
+  "forward": {
+    "frames": 1790,
+    "theme": "light",
+    "duration": "00:00:30.67",
+    "end": 1
+  },
+  "reverse": {
+    "frames": 1787,
+    "theme": "dark",
+    "duration": "00:00:30.67",
+    "end": 0
+  }
+}

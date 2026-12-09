@@ -37,13 +37,13 @@ export function certificateNumber(sha256: string, d: Date, report = false) {
 
 const METHOD_TEXT = {
   lsb: 'Embedded LSB mark (SITAS-LSB-0, demo spec) · SHA-256 of LSB-cleared RGB · 32×32 block hashes · ECDSA P-256 verified (self-asserted key)',
-  manifest: 'SHA-256 content hash · detached manifest · ECDSA P-256 (verified in Companion App)',
-  none: 'SHA-256 content hash · embedded LSB mark search · no detached manifest supplied',
+  manifest: 'SHA-256 comparison with the supplied detached manifest. Signature and timestamp validation are outside this browser check.',
+  none: 'SHA-256 file fingerprint and search for available SITAS evidence.',
 }
 
 const VERDICT_TEXT = {
   attested: 'ATTESTED — integrity confirmed',
-  tampered: 'TAMPERED — content differs from the attested state',
+  tampered: 'INTEGRITY ALERT — evidence or signature does not match',
   'not-attested': 'NOT ATTESTED — no SITAS mark or manifest found',
 }
 
@@ -51,7 +51,7 @@ const REPORT_STATEMENT = {
   attested:
     'This report records that the digital image identified below was examined and that its content matches the SITAS attestation recorded at capture.',
   tampered:
-    'This report records that the digital image identified below carries SITAS attestation data, but its pixel content no longer matches the attested state. The regions that differ are listed below.',
+    'This report records a mismatch with the supplied or embedded evidence, or a failed signature check. File edits, re-encoding or a mismatched proof can lead to an alert. A block map is included when available.',
   'not-attested':
     'This report records that the digital image identified below was examined and that no SITAS attestation (embedded mark or detached manifest) could be found. This does not imply the image is forged — only that its origin cannot be confirmed by SITAS.',
 }
@@ -72,7 +72,7 @@ export function buildCertificatePdf(data: CertificateData, fonts: CertFonts): js
   const certNo = certificateNumber(data.sha256, data.verifiedAt, report)
 
   doc.setProperties({
-    title: `SITAS Certificate of Image Integrity ${certNo}`,
+    title: `${report ? 'SITAS Image Verification Report' : method === 'manifest' ? 'SITAS Manifest Hash Match Certificate' : 'SITAS Certificate of Image Integrity'} ${certNo}`,
     subject: 'Scientific Image Attestation',
     author: 'SITAS / Verisci',
     creator: 'sitas.tech',
@@ -110,7 +110,7 @@ export function buildCertificatePdf(data: CertificateData, fonts: CertFonts): js
   doc.setFont('EBG', 'bold')
   doc.setFontSize(21)
   doc.setCharSpace(0.4)
-  doc.text(report ? 'IMAGE VERIFICATION REPORT' : 'CERTIFICATE OF IMAGE INTEGRITY', cx, 66, { align: 'center' })
+  doc.text(report ? 'IMAGE VERIFICATION REPORT' : method === 'manifest' ? 'MANIFEST HASH MATCH CERTIFICATE' : 'CERTIFICATE OF IMAGE INTEGRITY', cx, 66, { align: 'center' })
   doc.setCharSpace(0)
 
   doc.setFont('EBG', 'normal')
@@ -127,7 +127,7 @@ export function buildCertificatePdf(data: CertificateData, fonts: CertFonts): js
     ? REPORT_STATEMENT[verdict]
     : method === 'lsb'
       ? 'This is to certify that the digital image identified below was presented for verification, that it carries a validly signed SITAS embedded mark, and that its pixel content (excluding the mark bits) matches the hash recorded in that mark at capture.'
-      : 'This is to certify that the digital image identified below was presented for verification and that its SHA-256 content hash matches the value recorded in the accompanying detached SITAS manifest. To the extent of this check, the file is bit-for-bit identical to the image as attested at capture.'
+      : 'This certificate records that the presented file has the same SHA-256 hash as the value in the supplied detached manifest. This browser check establishes a hash match to the supplied reference.'
   doc.text(doc.splitTextToSize(statement, 150), cx, 91, { align: 'center', lineHeightFactor: 1.4 })
 
   // ---- details table ----
@@ -138,8 +138,8 @@ export function buildCertificatePdf(data: CertificateData, fonts: CertFonts): js
     ['SHA-256', data.sha256, true],
     ['Image dimensions', data.width && data.height ? `${data.width} × ${data.height} px` : '—'],
     ['Manifest ID', data.manifestId || '—'],
-    ['Signer / device', data.signer || '—'],
-    ['Capture time', data.capturedAt || '—'],
+    [method === 'manifest' ? 'Reported signer' : 'Signer / device', data.signer || '—'],
+    [method === 'manifest' ? 'Reported capture time' : 'Capture time', data.capturedAt || '—'],
     ['Verification time', data.verifiedAt.toISOString().replace('T', ' ').replace(/\.\d+Z$/, ' UTC')],
     ['Method', METHOD_TEXT[method]],
     ...(data.signatureNote ? ([['Signature', data.signatureNote]] as [string, string][]) : []),
@@ -224,7 +224,7 @@ export function buildCertificatePdf(data: CertificateData, fonts: CertFonts): js
         ? 'Disclaimer: This report describes the result of an automated integrity check of the presented file at the stated time. Browser-issued reports are a preview. Embedded-mark verification follows the SITAS-LSB-0 draft specification and its public key is self-asserted until checked against a SITAS device registry. No claim is made about the scientific validity of the image content.'
         : method === 'lsb'
           ? 'Disclaimer: This certificate attests only that the presented file carries a validly signed SITAS-LSB-0 embedded mark matching its pixel content at the stated time. SITAS-LSB-0 is a draft/demo specification; the signing key is self-asserted until checked against a SITAS device registry. No claim is made about the scientific validity of the image content.'
-          : 'Disclaimer: This certificate attests only that the presented file matches the content hash in the supplied detached manifest at the stated verification time. Browser-issued certificates are a preview: ECDSA P-256 signature and RFC 3161 timestamp validation are performed in the SITAS Companion App. This document makes no claim about scientific validity of the image content.',
+          : 'Disclaimer: This browser-issued certificate records the hash match against the supplied detached manifest at the stated time. The reported signer and capture time are unverified fields. Signature, timestamp and origin authentication are outside this check. Scientific validity requires independent review.',
       160,
     ),
     cx,
@@ -416,7 +416,7 @@ function reportStamp(doc: jsPDF, cx: number, cy: number, verdict: 'attested' | '
   doc.setFontSize(10.5)
   rotTextAt(doc, 'VERIFICATION REPORT', cx, cy, 0, -2.6, rot)
   doc.setFontSize(7.4)
-  rotTextAt(doc, verdict === 'attested' ? 'ATTESTED' : verdict === 'tampered' ? 'TAMPERED' : 'NOT ATTESTED', cx, cy, 0, 2.2, rot)
+  rotTextAt(doc, verdict === 'attested' ? 'ATTESTED' : verdict === 'tampered' ? 'INTEGRITY ALERT' : 'NOT ATTESTED', cx, cy, 0, 2.2, rot)
   doc.setFont('EBG', 'normal')
   doc.setFontSize(6.2)
   rotTextAt(doc, `SITAS · ${date.toISOString().slice(0, 10)}`, cx, cy, 0, 6, rot)

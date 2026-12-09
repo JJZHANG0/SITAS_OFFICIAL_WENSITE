@@ -1,24 +1,30 @@
-/**
- * Team members shown on /about. Edit here.
- * Photos: public/team/member-N.jpg (4:5 portrait, ~800×1000) → photo: '/team/member-N.jpg'.
- * Current images are generated abstract silhouettes (placeholders).
- */
 export type TeamMember = {
+  id: string
   photo: string
   nameEn: string
-  nameZh: string
-  titleEn: string
-  titleZh: string
-  bioEn: string
-  bioZh: string
+  nameZh?: string
+  titleEn?: string
+  titleZh?: string
+  bioEn?: string
+  bioZh?: string
 }
 
-export const team: TeamMember[] = [1, 2, 3, 4, 5].map((n) => ({
-  photo: `/team/member-${n}.jpg`,
-  nameEn: 'Name TBD',
-  nameZh: '姓名待定',
-  titleEn: 'Title TBD',
-  titleZh: '职位待定',
-  bioEn: 'Short bio TBD — background, focus area, and what they build at SITAS.',
-  bioZh: '简介待定——背景、专注方向，以及在 SITAS 负责的工作。',
-}))
+export const team: TeamMember[] = [
+  {
+    id: 'rachel', photo: '/team/rachel.webp', nameEn: 'Rachel',
+    titleEn: 'Team Leader & Business Lead', titleZh: '队长兼商业负责人',
+  },
+  { id: 'brayden', photo: '/team/brayden.webp', nameEn: 'Brayden', titleEn: 'Chief Technology Officer' },
+  {
+    id: 'isabella', photo: '/team/isabella.webp', nameEn: 'Isabella',
+    titleEn: 'Hardware Prototyping & Client Development', titleZh: '硬件原型与客户端开发',
+  },
+  {
+    id: 'leon', photo: '/team/leon.webp', nameEn: 'Leon',
+    titleEn: 'Embedded Systems & Hardware Integration', titleZh: '嵌入式系统与硬件集成',
+  },
+  {
+    id: 'teresa', photo: '/team/teresa.webp', nameEn: 'Teresa',
+    titleEn: 'Product Development & UI Design', titleZh: '产品开发与 UI 设计',
+  },
+]

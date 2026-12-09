@@ -1,3 +1,4 @@
+import { contactMailto } from '../lib/contact'
 import { Link } from 'react-router-dom'
 import { Arrow } from './Arrow'
 import { useSite } from '../context/SiteContext'
@@ -24,7 +25,7 @@ export function PageCta({
   const { t } = useSite()
   return (
     <div className={`page-cta${className ? ` ${className}` : ''}`}>
-      <a className="cta-btn cta-btn--primary" href="mailto:partnerships@sitas.bio">
+      <a className="cta-btn cta-btn--primary" href={contactMailto}>
         {primaryLabel ?? t.ctaPrimary} <Arrow />
       </a>
       {secondary ? (

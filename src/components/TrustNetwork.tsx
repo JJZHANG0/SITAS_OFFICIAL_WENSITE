@@ -173,7 +173,7 @@ export function TrustNetwork() {
                 orient="auto"
                 markerUnits="userSpaceOnUse"
               >
-                <path d="M1.2 1.4 L6.2 4 L1.2 6.6" fill="none" stroke="#6e8aa3" strokeWidth="1" />
+                <path className="trust-net__arrow" d="M1.2 1.4 L6.2 4 L1.2 6.6" fill="none" strokeWidth="1" />
               </marker>
             </defs>
 
