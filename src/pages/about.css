@@ -308,7 +308,7 @@
   overflow: hidden;
   cursor: grab;
   pointer-events: auto;
-  touch-action: none;
+  touch-action: pan-y;
   user-select: none;
 }
 

@@ -1,11 +1,11 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import type { Lang } from '../context/SiteContext'
 import { team, type TeamMember } from '../data/team'
 import type { AboutCopy } from '../i18n/about'
 import { BadgeFace } from './BadgeFace'
 
 const Lanyard = lazy(() => import('./lanyard/Lanyard.jsx').catch(() => ({ default: () => null })))
-const backImage = '/team/sitas-verisci-back.png'
+const backImage = '/team/badges/sitas-verisci-back.webp'
 const bandImage = '/team/lanyard-grass-green.png'
 const bandText = 'SITAS'
 
@@ -30,7 +30,9 @@ function BadgeScene({ photo, name, flipped, heldFallback, onFlip, onUnavailable 
   </div>
 }
 
-function TeamBadge({ member, copy, lang, enable3D }: { member: TeamMember; copy: AboutCopy; lang: Lang; enable3D: boolean }) {
+function TeamBadge({ member, copy, lang, enable3D, activate }: {
+  member: TeamMember; copy: AboutCopy; lang: Lang; enable3D: boolean; activate: (id: string) => void
+}) {
   const [flipped, setFlipped] = useState(false)
   const [unavailable, setUnavailable] = useState(false)
   const [heldFallback, setHeldFallback] = useState(false)
@@ -43,7 +45,8 @@ function TeamBadge({ member, copy, lang, enable3D }: { member: TeamMember; copy:
     <div className="about-badge__stage">
       <BadgeFace image={flipped ? backImage : member.photo} flipped={flipped}
         name={member.nameEn} bandText={bandText}
-        label={`${copy.flip} · ${member.nameEn}`} onFlip={onFlip} onHeldChange={setHeldFallback} />
+        label={`${copy.flip} · ${member.nameEn}`} onFlip={onFlip} onHeldChange={setHeldFallback}
+        onInteract={() => { if (!unavailable) activate(member.id) }} />
       {active && <BadgeScene photo={member.photo} name={member.nameEn} flipped={flipped} heldFallback={heldFallback} onFlip={onFlip}
         onUnavailable={() => setUnavailable(true)} />}
     </div>
@@ -56,32 +59,25 @@ function TeamBadge({ member, copy, lang, enable3D }: { member: TeamMember; copy:
 }
 
 export function TeamSection({ copy, lang }: { copy: AboutCopy; lang: Lang }) {
-  const row = useRef<HTMLUListElement>(null)
-  const [nearby, setNearby] = useState(false)
+  const [activeBadge, setActiveBadge] = useState<string | null>(null)
   const [canAnimate, setCanAnimate] = useState(false)
-
-  useEffect(() => {
-    const element = row.current
-    if (!element) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setNearby(true)
-        observer.disconnect()
-      }
-    }, { rootMargin: '190px 0px' })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const device = navigator as Navigator & { deviceMemory?: number }
-    const update = () => setCanAnimate(!motion.matches &&
-      (device.hardwareConcurrency || 4) > 2 && (device.deviceMemory ?? 4) > 2)
+    const update = () => {
+      const supported = !motion.matches && (device.hardwareConcurrency || 4) > 2 && (device.deviceMemory ?? 4) > 2
+      setCanAnimate(supported)
+      if (!supported) setActiveBadge(null)
+    }
     update()
     motion.addEventListener('change', update)
     return () => motion.removeEventListener('change', update)
   }, [])
+
+  function activate(id: string) {
+    if (canAnimate) setActiveBadge(id)
+  }
 
   return <section className="about-chapter about-team" id="about-team" aria-labelledby="about-team-title">
     <div className="about-container">
@@ -90,8 +86,8 @@ export function TeamSection({ copy, lang }: { copy: AboutCopy; lang: Lang }) {
         <h2 id="about-team-title" className="about-chapter__title">{copy.teamTitle}</h2>
         <p className="about-chapter__lead">{copy.teamLead}</p>
       </div>
-      <ul className="about-badges" ref={row} aria-label={copy.teamLabel}>
-        {team.map((member) => <TeamBadge key={member.id} member={member} copy={copy} lang={lang} enable3D={nearby && canAnimate} />)}
+      <ul className="about-badges" aria-label={copy.teamLabel}>
+        {team.map((member) => <TeamBadge key={member.id} member={member} copy={copy} lang={lang} enable3D={canAnimate && activeBadge === member.id} activate={activate} />)}
       </ul>
       <p className="about-team__instructions">
         <span className="about-team__motion-hint">{copy.instructions}</span>

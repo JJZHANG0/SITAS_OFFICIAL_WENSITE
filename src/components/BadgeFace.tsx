@@ -20,12 +20,13 @@ type Props = {
   flipped: boolean
   onFlip: () => void
   onHeldChange: (held: boolean) => void
+  onInteract: () => void
 }
 
 const resting = { angle: 0, pull: 0 }
 const clampOffset = (value: number, limit: number) => Math.min(limit, Math.max(-limit, value))
 
-export function BadgeFace({ image, name, bandText, label, flipped, onFlip, onHeldChange }: Props) {
+export function BadgeFace({ image, name, bandText, label, flipped, onFlip, onHeldChange, onInteract }: Props) {
   const face = useRef<HTMLDivElement>(null)
   const grab = useRef<Grab | null>(null)
   const position = useRef(resting)
@@ -44,8 +45,10 @@ export function BadgeFace({ image, name, bandText, label, flipped, onFlip, onHel
     const stage = holder?.parentElement?.getBoundingClientRect()
     if (!holder || !stage || !event.isPrimary || event.button > 0 || grab.current) return
 
-    event.preventDefault()
-    event.currentTarget.focus({ preventScroll: true })
+    if (event.pointerType !== 'touch') {
+      event.preventDefault()
+      event.currentTarget.focus({ preventScroll: true })
+    }
     cancelAnimationFrame(frame.current)
     wasDragged.current = false
     grab.current = {
@@ -83,10 +86,15 @@ export function BadgeFace({ image, name, bandText, label, flipped, onFlip, onHel
     wasDragged.current = held.moved || event.type !== 'pointerup' ||
       Math.hypot(event.clientX - held.x, event.clientY - held.y) >= 6
     face.current?.removeAttribute('data-held')
+    const completed = event.type === 'pointerup'
+    const release = () => {
+      onHeldChange(false)
+      if (completed) onInteract()
+    }
 
     if (!held.moved || matchMedia('(prefers-reduced-motion: reduce)').matches) {
       paint(resting)
-      onHeldChange(false)
+      release()
       return
     }
 
@@ -96,7 +104,7 @@ export function BadgeFace({ image, name, bandText, label, flipped, onFlip, onHel
       const seconds = (now - start) / 1000
       if (seconds >= 0.65) {
         paint(resting)
-        onHeldChange(false)
+        release()
         return
       }
       const spring = Math.cos(seconds * 17) * Math.exp(-seconds * 7)

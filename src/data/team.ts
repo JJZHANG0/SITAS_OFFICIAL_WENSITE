@@ -11,20 +11,20 @@ export type TeamMember = {
 
 export const team: TeamMember[] = [
   {
-    id: 'rachel', photo: '/team/rachel.webp', nameEn: 'Rachel',
+    id: 'rachel', photo: '/team/badges/rachel.webp', nameEn: 'Rachel',
     titleEn: 'Team Leader & Business Lead', titleZh: '队长兼商业负责人',
   },
-  { id: 'brayden', photo: '/team/brayden.webp', nameEn: 'Brayden', titleEn: 'Chief Technology Officer' },
+  { id: 'brayden', photo: '/team/badges/brayden.webp', nameEn: 'Brayden', titleEn: 'Chief Technology Officer' },
   {
-    id: 'isabella', photo: '/team/isabella.webp', nameEn: 'Isabella',
+    id: 'isabella', photo: '/team/badges/isabella.webp', nameEn: 'Isabella',
     titleEn: 'Hardware Prototyping & Client Development', titleZh: '硬件原型与客户端开发',
   },
   {
-    id: 'leon', photo: '/team/leon.webp', nameEn: 'Leon',
+    id: 'leon', photo: '/team/badges/leon.webp', nameEn: 'Leon',
     titleEn: 'Embedded Systems & Hardware Integration', titleZh: '嵌入式系统与硬件集成',
   },
   {
-    id: 'teresa', photo: '/team/teresa.webp', nameEn: 'Teresa',
+    id: 'teresa', photo: '/team/badges/teresa.webp', nameEn: 'Teresa',
     titleEn: 'Product Development & UI Design', titleZh: '产品开发与 UI 设计',
   },
 ]
