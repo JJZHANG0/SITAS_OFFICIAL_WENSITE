@@ -119,6 +119,10 @@ export function BadgeFace({ image, name, bandText, label, flipped, onFlip, onHel
       <div className="about-badge__band-text">
         {Array.from(bandText, (letter, index) => <span key={index}>{letter}</span>)}
       </div>
+      <div className="about-badge__hardware">
+        <span className="about-badge__slot" />
+        <span className="about-badge__ring" />
+      </div>
     </div>
     <button className="about-badge__flip" type="button" aria-pressed={flipped} aria-label={label}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={finish}

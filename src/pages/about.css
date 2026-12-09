@@ -231,9 +231,13 @@
 .about-page .about-badge__stage {
   position: relative;
   height: var(--about-badge-height);
+  container-type: inline-size;
 }
 
 .about-page .about-badge__fallback {
+  --badge-card-width: min(72cqw, calc(var(--about-badge-height) * .41333));
+  --badge-card-top: calc(35.4% + var(--badge-pull, 0px));
+  --badge-band-height: calc(var(--badge-card-top) - var(--badge-card-width) * .13);
   position: absolute;
   z-index: 1;
   inset: 0;
@@ -251,28 +255,82 @@
   content: '';
   position: absolute;
   top: 0;
-  height: calc(34% + var(--badge-pull, 0px));
-  width: clamp(8px, 1.3vw, 20px);
+  height: var(--badge-band-height);
+  width: calc(var(--badge-card-width) * .115);
   left: 50%;
   transform: translateX(-50%);
   background: #8fa779;
   box-shadow: inset 2px 0 4px rgb(255 255 255 / 18%), inset -2px 0 4px rgb(0 0 0 / 17%);
 }
-.about-page .about-badge__static::after {
-  content: '';
+.about-page .about-badge__hardware {
   position: absolute;
-  top: calc(35.4% + var(--badge-pull, 0px) - 10px);
+  z-index: 1;
+  top: var(--badge-card-top);
   left: 50%;
-  width: 14px;
-  height: 14px;
+  width: var(--badge-card-width);
+  container-type: inline-size;
   transform: translateX(-50%);
-  background: linear-gradient(105deg, #6e7670, #e5e8e6 42%, #a4aca7);
-  border-radius: 4px 4px 6px 6px;
+}
+
+.about-page .about-badge__hardware::before,
+.about-page .about-badge__hardware::after,
+.about-page .about-badge__slot,
+.about-page .about-badge__ring {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.about-page .about-badge__hardware::before {
+  content: '';
+  z-index: 2;
+  top: -13.6cqw;
+  width: 13.4cqw;
+  height: 9.2cqw;
+  border: 1px solid #585c65;
+  border-radius: 1.7cqw;
+  background: linear-gradient(103deg, #777d86, #9fa4ae 11%, #747984 30%, #636974 76%, #8c929c);
+  box-shadow: inset 0 1px 1px rgb(231 235 241 / 68%), 0 1px 2px rgb(0 0 0 / 29%);
+}
+
+.about-page .about-badge__hardware::after {
+  content: '';
+  z-index: 1;
+  top: -5.4cqw;
+  width: 5.6cqw;
+  height: 6.2cqw;
+  border: max(1px, 1.05cqw) solid #a9afb8;
+  border-color: #e4e7ed #a9afb8 #777d86 #d5dae3;
+  border-radius: 50%;
+  box-shadow: 0 1px 1px rgb(19 23 28 / 52%);
+}
+
+.about-page .about-badge__slot {
+  top: 5.9cqw;
+  width: 21.2cqw;
+  height: 4.5cqw;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-accent) 83%, #121713);
+  box-shadow: inset 0 max(1px, .65cqw) max(1px, .65cqw) rgb(16 22 18 / 56%),
+    0 1px max(1px, .35cqw) rgb(255 255 255 / 73%);
+}
+
+.about-page .about-badge__ring {
+  z-index: 1;
+  top: -3.8cqw;
+  width: 8.7cqw;
+  height: 14.3cqw;
+  border: max(1px, 1.22cqw) solid #c2c7d0;
+  border-color: #edf0f4 #878e99 #9ba2ad #dce1e8;
+  border-radius: 50%;
+  transform: translateX(-52%) rotate(12deg);
+  box-shadow: inset 0 1px 1px rgb(43 50 59 / 65%), 0 1px 1px rgb(30 34 39 / 50%);
+  mask-image: conic-gradient(#000 0deg 45deg, transparent 57deg 95deg, #000 110deg 360deg);
 }
 
 .about-page .about-badge__band-text {
   position: absolute;
-  top: calc((34% + var(--badge-pull, 0px)) * .5);
+  top: calc(var(--badge-band-height) * .5);
   left: 50%;
   transform: translate(-50%, -50%);
   display: grid;
@@ -294,11 +352,11 @@
 
 .about-page .about-badge__flip {
   position: absolute;
-  top: calc(35.4% + var(--badge-pull, 0px));
+  top: var(--badge-card-top);
   left: 50%;
   transform: translateX(-50%);
   padding: 0;
-  width: min(72%, calc(var(--about-badge-height) * .41333));
+  width: var(--badge-card-width);
   container-type: inline-size;
   aspect-ratio: 2 / 3;
   border-radius: clamp(4px, .55vw, 8px);
