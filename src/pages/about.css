@@ -372,6 +372,12 @@
 
 .about-page .about-badge__fallback[data-held] .about-badge__flip { cursor: grabbing; }
 
+.about-page .about-badge__flip:focus { outline: none; }
+.about-page .about-badge:has(.about-badge__flip:focus-visible) .about-badge__name {
+  text-decoration: underline solid var(--focus-ring) 2px;
+  text-underline-offset: .2em;
+}
+
 .about-page .about-badge__stage:has(.about-badge__scene[data-live='true']) .about-badge__flip {
   pointer-events: none;
   box-shadow: none;
